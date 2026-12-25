@@ -178,6 +178,37 @@ async function start() {
       },
       appType: 'spa',
     });
+    if (!hmrEnabled) {
+      // Vite 8 client unconditionally opens a WebSocket to port 24678 even with
+      // hmr:false / ws:false. Disable the socket connect here while preserving
+      // all style/context exports so dev mode runs cleanly with zero WS errors.
+      app.get('/@vite/client', async (_req, res, next) => {
+        try {
+          const result = await vite.transformRequest('/@vite/client');
+          if (!result) return next();
+          const patched = result.code
+            .replace(
+              'transport.connect(createHMRHandler(handleMessage));',
+              '/* HMR WebSocket disabled */'
+            )
+            .replace(
+              'else throw new SendBeforeConnectError("send was called before connect");',
+              'else return;'
+            )
+            .replace(
+              'else throw new SendBeforeConnectError("invoke was called before connect");',
+              'else return;'
+            )
+            .replace('ws.send(JSON.stringify(data));', 'ws?.send(JSON.stringify(data));');
+          res
+            .setHeader('Cache-Control', 'no-cache')
+            .type('application/javascript')
+            .send(patched);
+        } catch (err) {
+          next(err);
+        }
+      });
+    }
     app.use(vite.middlewares);
   } else {
     const distPath = path.resolve(__dirname, 'dist');
