@@ -42,6 +42,8 @@ import {
   type EndlessChallengeMode,
   type EndlessTrack,
 } from '@/src/stores/endlessStore';
+import { useNavigate } from 'react-router-dom';
+import { useAuthStore } from '@/src/stores/authStore';
 import { useUserStore } from '@/src/stores/userStore';
 import type { SpeechEvaluation } from '@/src/types';
 
@@ -91,6 +93,8 @@ export const EndlessScreen: React.FC<{ onToast: (msg: string, kind?: 'success' |
     jumpToStage,
   } = useEndlessStore();
 
+  const navigate = useNavigate();
+  const { user: authUser, plans } = useAuthStore();
   const {
     weakTopics,
     settings,
@@ -196,6 +200,19 @@ export const EndlessScreen: React.FC<{ onToast: (msg: string, kind?: 'success' |
 
   const startStage = useCallback(
     async (stageNum: number) => {
+      const isUnlimited = authUser?.role === 'admin' || Boolean(authUser?.unlimited);
+      if (!isUnlimited && authUser) {
+        const activePlan = plans.find((p) => p.id === authUser.planId);
+        const stageLimit = activePlan?.endlessStagesLimit ?? 20;
+        if (stageLimit >= 0 && stageNum > stageLimit) {
+          onToast(
+            `وصلت إلى الحد الأقصى لباقتك (${stageLimit} مرحلة). يمكنك طلب الترقية من صفحة حسابي للوصول إلى مراحل بلا حدود!`,
+            'info'
+          );
+          navigate('/profile');
+          return;
+        }
+      }
       setCountdown(null);
       setLoadingStage(true);
       try {
@@ -224,7 +241,7 @@ export const EndlessScreen: React.FC<{ onToast: (msg: string, kind?: 'success' |
         setLoadingStage(false);
       }
     },
-    [buildStageData, preloadNextStage]
+    [authUser, buildStageData, navigate, onToast, plans, preloadNextStage]
   );
 
   // Per-question timer in Blitz / Hardcore / Mythic modes

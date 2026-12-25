@@ -169,7 +169,7 @@ async function start() {
   const isProd = process.env.NODE_ENV === 'production';
   if (!isProd) {
     const { createServer: createViteServer } = await import('vite');
-    const hmrEnabled = process.env.DISABLE_HMR !== 'true';
+    const hmrEnabled = process.env.ENABLE_HMR === 'true';
     const vite = await createViteServer({
       server: {
         middlewareMode: true,
