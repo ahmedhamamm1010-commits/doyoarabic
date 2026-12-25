@@ -1,0 +1,6 @@
+{
+  "name": "دو-عربي — تعلّم الإنجليزية",
+  "description": "تطبيق تفاعلي مجاني لتعليم اللغة الإنجليزية للناطقين بالعربية بمسار تعلّم متدرج، 9 أنواع تمارين، شرح ذكي، نطق صوتي، ومحادثة مباشرة.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

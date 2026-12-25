@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="112" fill="#58CC02"/>
+  <rect x="0" y="456" width="512" height="56" rx="0" fill="#58A700"/>
+  <!-- Owl body -->
+  <ellipse cx="256" cy="285" rx="140" ry="132" fill="#89E219"/>
+  <ellipse cx="256" cy="312" rx="92" ry="86" fill="#FFFFFF" opacity="0.92"/>
+  <!-- Ear tufts -->
+  <path d="M138 190 L122 115 L198 158 Z" fill="#58CC02" stroke="#46A302" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M374 190 L390 115 L314 158 Z" fill="#58CC02" stroke="#46A302" stroke-width="10" stroke-linejoin="round"/>
+  <!-- Wings -->
+  <ellipse cx="122" cy="295" rx="34" ry="72" transform="rotate(14 122 295)" fill="#58A700"/>
+  <ellipse cx="390" cy="295" rx="34" ry="72" transform="rotate(-14 390 295)" fill="#58A700"/>
+  <!-- Eyes -->
+  <ellipse cx="204" cy="232" rx="52" ry="56" fill="#FFFFFF"/>
+  <ellipse cx="308" cy="232" rx="52" ry="56" fill="#FFFFFF"/>
+  <circle cx="212" cy="236" r="24" fill="#3C3C3C"/>
+  <circle cx="300" cy="236" r="24" fill="#3C3C3C"/>
+  <circle cx="202" cy="224" r="9" fill="#FFFFFF"/>
+  <circle cx="290" cy="224" r="9" fill="#FFFFFF"/>
+  <!-- Beak -->
+  <path d="M236 266 L276 266 L256 306 Z" fill="#FFC800" stroke="#E5A400" stroke-width="8" stroke-linejoin="round"/>
+  <!-- Feet -->
+  <rect x="196" y="400" width="44" height="22" rx="11" fill="#FF9600"/>
+  <rect x="272" y="400" width="44" height="22" rx="11" fill="#FF9600"/>
+</svg>

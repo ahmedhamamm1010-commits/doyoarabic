@@ -1,0 +1,151 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --color-primary: #58CC02;
+  --color-primary-edge: #58A700;
+  --color-primary-hover: #89E219;
+  --color-accent: #1CB0F6;
+  --color-accent-edge: #1899D6;
+  --color-destructive: #FF4B4B;
+  --color-destructive-edge: #D33131;
+  --color-streak: #FF9600;
+  --color-streak-edge: #CC7700;
+  --color-gold: #FFC800;
+  --color-gold-edge: #D9A700;
+  --color-premium: #CE82FF;
+  --color-premium-edge: #A55EDB;
+  --color-bg: #FFFFFF;
+  --color-fg: #3C3C3C;
+  --color-muted: #777777;
+  --color-border: #E5E5E5;
+  --color-border-strong: #CFCFCF;
+  --color-surface: #F7F7F7;
+  --color-card: #FFFFFF;
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.dark {
+  --color-bg: #131F24;
+  --color-fg: #F1F7FB;
+  --color-muted: #98AEB9;
+  --color-border: #37464F;
+  --color-border-strong: #26343B;
+  --color-surface: #1A2B32;
+  --color-card: #1A2B32;
+}
+
+html, body {
+  font-family: 'Cairo', 'Nunito', system-ui, -apple-system, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.font-en {
+  font-family: 'Nunito', 'Cairo', system-ui, sans-serif;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile 3D Button Core */
+.btn-3d {
+  border-radius: 12px;
+  border-bottom-width: 4px;
+  border-bottom-style: solid;
+  transition: transform 100ms ease, border-bottom-width 100ms ease, background-color 120ms ease, filter 120ms ease;
+  cursor: pointer;
+  user-select: none;
+}
+
+.btn-3d:active:not(:disabled) {
+  transform: translateY(4px);
+  border-bottom-width: 0px;
+}
+
+.btn-3d:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.card-duo {
+  background-color: var(--color-card);
+  border: 2px solid var(--color-border);
+  border-bottom-width: 4px;
+  border-radius: 16px;
+  color: var(--color-fg);
+}
+
+@keyframes duo-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+
+@keyframes duo-pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+@keyframes duo-float-up {
+  0% { opacity: 0; transform: translate(-50%, 12px) scale(0.9); }
+  20% { opacity: 1; transform: translate(-50%, -4px) scale(1.05); }
+  80% { opacity: 1; transform: translate(-50%, -32px) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -48px) scale(0.95); }
+}
+
+@keyframes duo-pulse-ring {
+  0% { transform: scale(0.92); opacity: 0.7; }
+  70% { transform: scale(1.22); opacity: 0; }
+  100% { transform: scale(1.22); opacity: 0; }
+}
+
+@keyframes duo-bob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes duo-celebrate {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-10px) rotate(-6deg); }
+  75% { transform: translateY(-10px) rotate(6deg); }
+}
+
+@keyframes duo-breathe {
+  0%, 100% { transform: scale(0.75); }
+  21% { transform: scale(1.18); }
+  58% { transform: scale(1.18); }
+}
+
+.animate-shake { animation: duo-shake 320ms ease; }
+.animate-pop { animation: duo-pop 300ms var(--ease-spring); }
+.animate-float-up { animation: duo-float-up 1100ms ease forwards; }
+.animate-pulse-ring { animation: duo-pulse-ring 1.8s ease-out infinite; }
+.animate-bob { animation: duo-bob 2.6s ease-in-out infinite; }
+.animate-celebrate { animation: duo-celebrate 650ms ease-in-out infinite; }
+.animate-breathe { animation: duo-breathe 19s ease-in-out infinite; }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-bob,
+  .animate-celebrate,
+  .animate-pulse-ring,
+  .animate-pop,
+  .animate-shake,
+  .animate-breathe {
+    animation: none !important;
+  }
+}
