@@ -13,6 +13,7 @@ import {
   RefreshCw,
   Mic,
   Volume2,
+  Infinity as InfinityIcon,
 } from 'lucide-react';
 import { Button3D } from '@/src/components/ui/Button3D';
 import { Card, ProgressBar } from '@/src/components/ui/Card';
@@ -23,6 +24,7 @@ import { formatDualDate } from '@/src/lib/utils/normalize';
 import { getDueCards } from '@/src/lib/srs/scheduler';
 import { playEnglishSpeech, wordOfDayApi } from '@/src/lib/gemini/client';
 import { useUserStore } from '@/src/stores/userStore';
+import { useEndlessStore } from '@/src/stores/endlessStore';
 import { Modal } from '@/src/components/ui/Overlay';
 import type { SkillTrack, UnitDefinition } from '@/src/types';
 
@@ -46,6 +48,7 @@ export const HomeScreen: React.FC<{ onToast: (msg: string, kind?: 'success' | 'e
     claimMysteryBox,
     cefrLevel,
   } = useUserStore();
+  const { currentStage, totalStagesCleared } = useEndlessStore();
 
   const [selectedUnit, setSelectedUnit] = useState<UnitDefinition | null>(null);
   const [boxResult, setBoxResult] = useState<{ gems: number; xp: number; cardUnlocked?: string } | null>(null);
@@ -135,7 +138,7 @@ export const HomeScreen: React.FC<{ onToast: (msg: string, kind?: 'success' | 'e
                   'rounded-xl px-3.5 py-2 text-xs font-extrabold transition-all whitespace-nowrap cursor-pointer',
                   active
                     ? 'btn-3d border-[#58A700] bg-[#58CC02] text-white'
-                    : 'text-[#777777] hover:bg-white hover:text-[#3C3C3C] dark:text-[#98AEB9] dark:hover:bg-[#223841] dark:hover:text-[#F1F7FB]',
+                    : 'text-[#777777] hover:bg-white hover:text-[#3C3C3C] dark:text-[#EEF4F8] dark:hover:bg-[#223841] dark:hover:text-white',
                 ].join(' ')}
               >
                 {TRACK_LABELS[tr].titleAr}
@@ -159,10 +162,9 @@ export const HomeScreen: React.FC<{ onToast: (msg: string, kind?: 'success' | 'e
                 </div>
                 <div className="flex items-center gap-2">
                   <Button3D
-                    variant="secondary"
+                    variant="banner"
                     size="sm"
                     onClick={() => navigate(`/lesson/${section.units[0].id}?mode=speed`)}
-                    className="text-[#3C3C3C] dark:bg-white dark:text-[#3C3C3C] dark:border-[#E5E5E5] dark:border-b-[#CFCFCF] dark:hover:bg-[#F7F7F7]"
                   >
                     <Zap className="h-4 w-4 text-[#FF9600]" />
                     طور السرعة
@@ -245,8 +247,8 @@ export const HomeScreen: React.FC<{ onToast: (msg: string, kind?: 'success' | 'e
                       </div>
 
                       <div className="mt-2 max-w-[170px] text-center">
-                        <p className="text-sm font-extrabold text-[#3C3C3C] leading-snug dark:text-[#F1F7FB]">{unit.titleAr}</p>
-                        <p className="text-[11px] font-bold text-[#777777] dark:text-[#98AEB9]">{unit.cefr} · +{unit.xpReward} XP</p>
+                        <p className="text-sm font-extrabold text-[#3C3C3C] leading-snug dark:text-white">{unit.titleAr}</p>
+                        <p className="text-[11px] font-bold text-[#777777] dark:text-[#EEF4F8]">{unit.cefr} · +{unit.xpReward} XP</p>
                       </div>
                     </div>
                   );
@@ -254,18 +256,59 @@ export const HomeScreen: React.FC<{ onToast: (msg: string, kind?: 'success' | 'e
               </div>
             </section>
           ))}
+
+          {/* Infinite Endless Stages Continuation Portal */}
+          <div className="rounded-3xl border-b-4 border-[#B86300] bg-gradient-to-l from-[#E66F00] to-[#F59E0B] p-6 text-white">
+            <div className="flex flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-right">
+              <div className="space-y-1">
+                <div className="inline-flex items-center gap-1.5 rounded-full bg-black/20 px-3 py-0.5 text-xs font-black">
+                  <InfinityIcon className="h-4 w-4" />
+                  بعد نهاية المسار… الرحلة لا تتوقف أبدًا!
+                </div>
+                <h2 className="text-2xl font-black">المراحل اللانهائية — المرحلة #{currentStage}</h2>
+                <p className="text-sm font-bold opacity-95">
+                  كل مرحلة تنتقل بك تلقائيًا للتالية مع زعماء كل 5 مراحل، تمارين متجددة بالذكاء الاصطناعي، ومضاعفات XP حتى ×3.
+                </p>
+              </div>
+              <Button3D
+                variant="banner"
+                size="lg"
+                onClick={() => navigate('/endless')}
+                className="shrink-0"
+              >
+                <InfinityIcon className="h-5 w-5 text-[#FF9600]" />
+                انطلق الآن
+              </Button3D>
+            </div>
+          </div>
         </div>
       </div>
 
       {/* Right Rail Desktop Widgets (also stacks nicely on mobile) */}
       <aside className="lg:col-span-4 space-y-4">
+        <Card className="space-y-3 border-[#FF9600] border-b-[#CC7700] bg-[#FFF8E6] dark:border-[#FF9600]/70 dark:bg-[#3A2A10]">
+          <div className="flex items-center gap-3">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#FF9600] text-white">
+              <InfinityIcon className="h-6 w-6" />
+            </div>
+            <div>
+              <h3 className="font-black text-[#3C3C3C] dark:text-white">مراحل بلا نهاية ∞</h3>
+              <p className="text-xs font-bold text-[#7A5000] dark:text-[#FFD591]">
+                المرحلة الحالية #{currentStage} · أُنجزت {totalStagesCleared}
+              </p>
+            </div>
+          </div>
+          <Button3D variant="streak" fullWidth size="sm" onClick={() => navigate('/endless')}>
+            تابع المرحلة #{currentStage}
+          </Button3D>
+        </Card>
         <Card className="space-y-2.5 bg-[#F7F7F7] dark:bg-[#1A2B32]">
-          <p className="text-xs font-bold text-[#777777] dark:text-[#98AEB9]">{dualDate.gregorian}</p>
+          <p className="text-xs font-bold text-[#777777] dark:text-[#EEF4F8]">{dualDate.gregorian}</p>
           {dualDate.hijri && <p className="text-xs font-extrabold text-[#58A700] dark:text-[#7CE02B]">{dualDate.hijri}</p>}
           <div className="flex items-center justify-between pt-1">
             <div>
-              <h3 className="text-base font-black text-[#3C3C3C] dark:text-[#F1F7FB]">هدفك اليومي</h3>
-              <p className="tabular-nums text-xs font-bold text-[#777777] dark:text-[#98AEB9]">
+              <h3 className="text-base font-black text-[#3C3C3C] dark:text-white">هدفك اليومي</h3>
+              <p className="tabular-nums text-xs font-bold text-[#777777] dark:text-[#EEF4F8]">
                 {todayXp} / {settings.dailyGoalXp} XP
               </p>
             </div>
@@ -281,8 +324,8 @@ export const HomeScreen: React.FC<{ onToast: (msg: string, kind?: 'success' | 'e
               <Mic className="h-6 w-6" />
             </div>
             <div>
-              <h3 className="font-black text-[#3C3C3C] dark:text-[#F1F7FB]">المعلم الصوتي المباشر</h3>
-              <p className="text-xs font-bold text-[#777777] dark:text-[#9BC7DD]">محادثة فورية مع تصحيح لطيف</p>
+              <h3 className="font-black text-[#3C3C3C] dark:text-white">المعلم الصوتي المباشر</h3>
+              <p className="text-xs font-bold text-[#777777] dark:text-[#E5F4FC]">محادثة فورية مع تصحيح لطيف</p>
             </div>
           </div>
           <Button3D variant="accent" fullWidth size="sm" onClick={() => navigate('/tutor')}>
@@ -293,10 +336,10 @@ export const HomeScreen: React.FC<{ onToast: (msg: string, kind?: 'success' | 'e
         {/* Smart Review Reminder */}
         <Card className="space-y-3">
           <div className="flex items-center justify-between">
-            <h3 className="font-black text-[#3C3C3C] dark:text-[#F1F7FB]">المراجعة الذكية (SM-2)</h3>
+            <h3 className="font-black text-[#3C3C3C] dark:text-white">المراجعة الذكية (SM-2)</h3>
             <span className="tabular-nums text-sm font-black text-[#FF9600]">{dueCount} بطاقة</span>
           </div>
-          <p className="text-xs font-bold text-[#777777] dark:text-[#98AEB9]">
+          <p className="text-xs font-bold text-[#777777] dark:text-[#EEF4F8]">
             خوارزمية التكرار المتباعد تحفظ كلماتك قبل أن تنساها.
           </p>
           <Button3D variant="streak" fullWidth size="sm" onClick={() => navigate('/review')}>
@@ -311,8 +354,8 @@ export const HomeScreen: React.FC<{ onToast: (msg: string, kind?: 'success' | 'e
               <Gift className="h-6 w-6" />
             </div>
             <div>
-              <h3 className="font-black text-[#3C3C3C] dark:text-[#F1F7FB]">الصندوق الغامض اليومي</h3>
-              <p className="text-xs font-bold text-[#777777] dark:text-[#98AEB9]">
+              <h3 className="font-black text-[#3C3C3C] dark:text-white">الصندوق الغامض اليومي</h3>
+              <p className="text-xs font-bold text-[#777777] dark:text-[#EEF4F8]">
                 {mysteryClaimed ? 'تم استلام مكافأة اليوم' : 'افتح هديتك من الجواهر والبطاقات'}
               </p>
             </div>
@@ -326,8 +369,8 @@ export const HomeScreen: React.FC<{ onToast: (msg: string, kind?: 'success' | 'e
         <Card className="space-y-3">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="font-black text-[#3C3C3C] dark:text-[#F1F7FB]">رفيقك: {pet.name}</h3>
-              <p className="tabular-nums text-xs font-bold text-[#777777] dark:text-[#98AEB9]">
+              <h3 className="font-black text-[#3C3C3C] dark:text-white">رفيقك: {pet.name}</h3>
+              <p className="tabular-nums text-xs font-bold text-[#777777] dark:text-[#EEF4F8]">
                 المستوى {pet.level} · {pet.xp}/{pet.level * 100} XP
               </p>
             </div>
@@ -346,7 +389,7 @@ export const HomeScreen: React.FC<{ onToast: (msg: string, kind?: 'success' | 'e
         {/* Word of the Day */}
         <Card className="space-y-3">
           <div className="flex items-center justify-between">
-            <h3 className="font-black text-[#3C3C3C] dark:text-[#F1F7FB]">كلمة اليوم</h3>
+            <h3 className="font-black text-[#3C3C3C] dark:text-white">كلمة اليوم</h3>
             <button
               type="button"
               onClick={loadWordOfDay}
@@ -360,7 +403,7 @@ export const HomeScreen: React.FC<{ onToast: (msg: string, kind?: 'success' | 'e
           {wod ? (
             <div className="space-y-2 rounded-xl bg-[#F7F7F7] p-3 dark:bg-[#131F24]">
               <div className="flex items-center justify-between">
-                <span className="font-en text-xl font-black text-[#3C3C3C] dark:text-[#F1F7FB]">{wod.word}</span>
+                <span className="font-en text-xl font-black text-[#3C3C3C] dark:text-white">{wod.word}</span>
                 <button
                   type="button"
                   onClick={() => playEnglishSpeech(wod.word, { accent: settings.accent })}
@@ -370,23 +413,23 @@ export const HomeScreen: React.FC<{ onToast: (msg: string, kind?: 'success' | 'e
                   <Volume2 className="h-5 w-5" />
                 </button>
               </div>
-              <p className="text-xs font-bold text-[#777777] dark:text-[#98AEB9]">
+              <p className="text-xs font-bold text-[#777777] dark:text-[#EEF4F8]">
                 <span className="font-en">{wod.ipa}</span> · {wod.transliteration}
               </p>
-              <p className="text-sm font-extrabold text-[#3C3C3C] dark:text-[#F1F7FB]">{wod.meaningAr}</p>
-              <p className="font-en text-xs font-bold text-[#555555] dark:text-[#BFD1DA]">{wod.exampleEn}</p>
+              <p className="text-sm font-extrabold text-[#3C3C3C] dark:text-white">{wod.meaningAr}</p>
+              <p className="font-en text-xs font-bold text-[#555555] dark:text-[#EEF4F8]">{wod.exampleEn}</p>
               <p className="text-xs font-bold text-[#58A700] dark:text-[#7CE02B]">قصر الذاكرة: {wod.memoryPalaceAr}</p>
             </div>
           ) : (
-            <p className="text-xs font-bold text-[#777777] dark:text-[#98AEB9]">
+            <p className="text-xs font-bold text-[#777777] dark:text-[#EEF4F8]">
               اضغط "توليد" للحصول على كلمة مخصصة لمستواك مع تشبيه من قصر الذاكرة.
             </p>
           )}
         </Card>
 
         <Card padding="sm" className="bg-[#F7F7F7] text-center dark:bg-[#1A2B32]">
-          <p className="tabular-nums text-xs font-bold text-[#777777] dark:text-[#98AEB9]">
-            إجمالي النقاط: <span className="font-black text-[#3C3C3C] dark:text-[#F1F7FB]">{xp} XP</span> · الوحدات المكتملة:{' '}
+          <p className="tabular-nums text-xs font-bold text-[#777777] dark:text-[#EEF4F8]">
+            إجمالي النقاط: <span className="font-black text-[#3C3C3C] dark:text-white">{xp} XP</span> · الوحدات المكتملة:{' '}
             <span className="font-black text-[#58A700] dark:text-[#7CE02B]">{completedLessons.length}/{UNITS.length}</span>
           </p>
         </Card>
@@ -401,7 +444,7 @@ export const HomeScreen: React.FC<{ onToast: (msg: string, kind?: 'success' | 'e
         {selectedUnit && (
           <div className="space-y-4 text-center">
             <DuoMascot mood={completedLessons.includes(selectedUnit.id) ? 'celebrate' : 'happy'} size={84} className="mx-auto" />
-            <p className="text-sm font-bold text-[#777777] dark:text-[#98AEB9]">{selectedUnit.descriptionAr}</p>
+            <p className="text-sm font-bold text-[#777777] dark:text-[#EEF4F8]">{selectedUnit.descriptionAr}</p>
             <p className="text-xs font-extrabold text-[#1899D6] dark:text-[#58C4FF]">
               المستوى {selectedUnit.cefr} · مكافأة +{selectedUnit.xpReward} XP · {selectedUnit.lessonsCount} تمارين
             </p>

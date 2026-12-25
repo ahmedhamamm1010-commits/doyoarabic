@@ -15,6 +15,7 @@ import {
   LayoutGrid,
   Moon,
   Sun,
+  Infinity as InfinityIcon,
 } from 'lucide-react';
 import { DuoMascot } from '@/src/components/mascot/DuoMascot';
 import { GemBadge, InfiniteHeart, StreakFlame, XPBadge } from '@/src/components/indicators/Indicators';
@@ -35,9 +36,11 @@ import { AgentsScreen } from '@/src/screens/AgentsScreen';
 import { ImmersiveScreen } from '@/src/screens/ImmersiveScreen';
 import { CultureContentScreen } from '@/src/screens/CultureContentScreen';
 import { EnterprisePersonalizeScreen } from '@/src/screens/EnterprisePersonalizeScreen';
+import { EndlessScreen } from '@/src/screens/EndlessScreen';
 
 const NAV_ITEMS = [
   { to: '/', label: 'المسار', icon: Home, color: '#58CC02' },
+  { to: '/endless', label: 'مراحل بلا نهاية ∞', icon: InfinityIcon, color: '#FF9600' },
   { to: '/review', label: 'المراجعة', icon: RotateCcw, color: '#FF9600' },
   { to: '/tutor', label: 'المعلم', icon: Mic, color: '#1CB0F6' },
   { to: '/neuro', label: 'الأعصاب', icon: Brain, color: '#CE82FF' },
@@ -53,10 +56,10 @@ const NAV_ITEMS = [
 
 const MOBILE_NAV = [
   NAV_ITEMS[0],
+  NAV_ITEMS[1],
   NAV_ITEMS[3],
-  NAV_ITEMS[4],
   NAV_ITEMS[5],
-  NAV_ITEMS[10],
+  NAV_ITEMS[11],
 ];
 
 const AppShell: React.FC = () => {
@@ -92,7 +95,7 @@ const AppShell: React.FC = () => {
 
   if (isLesson) {
     return (
-      <div className="min-h-screen bg-white text-[#3C3C3C] dark:bg-[#131F24] dark:text-[#F1F7FB]">
+      <div className="min-h-screen bg-white text-[#3C3C3C] dark:bg-[#131F24] dark:text-white">
         <Routes>
           <Route path="/lesson/:unitId" element={<LessonScreen />} />
         </Routes>
@@ -103,7 +106,7 @@ const AppShell: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-white text-[#3C3C3C] dark:bg-[#131F24] dark:text-[#F1F7FB]">
+    <div className="min-h-screen bg-white text-[#3C3C3C] dark:bg-[#131F24] dark:text-white">
       {/* Desktop Right Sidebar (RTL) */}
       <aside className="hidden lg:fixed lg:inset-y-0 lg:right-0 lg:z-30 lg:flex lg:w-[252px] lg:flex-col lg:border-l-2 lg:border-[#E5E5E5] lg:bg-white lg:px-3.5 lg:py-5 dark:lg:border-[#37464F] dark:lg:bg-[#131F24]">
         <div className="mb-5 flex items-center gap-2.5 px-2">
@@ -126,7 +129,7 @@ const AppShell: React.FC = () => {
                     'flex items-center gap-3 rounded-2xl border-2 px-3.5 py-2.5 text-[14px] font-extrabold transition-colors whitespace-nowrap',
                     isActive
                       ? 'border-[#84D8FF] bg-[#DDF4FF] text-[#1899D6] dark:border-[#1CB0F6] dark:bg-[#1C3A4A] dark:text-[#9CE0FF]'
-                      : 'border-transparent text-[#777777] hover:bg-[#F7F7F7] hover:text-[#3C3C3C] dark:text-[#98AEB9] dark:hover:bg-[#1A2B32] dark:hover:text-[#F1F7FB]',
+                      : 'border-transparent text-[#777777] hover:bg-[#F7F7F7] hover:text-[#3C3C3C] dark:text-[#EEF4F8] dark:hover:bg-[#1A2B32] dark:hover:text-white',
                   ].join(' ')
                 }
               >
@@ -139,7 +142,7 @@ const AppShell: React.FC = () => {
 
         <div className="mt-3 space-y-2 border-t-2 border-[#E5E5E5] pt-3 dark:border-[#37464F]">
           <PWAInstallButton />
-          <p className="px-2 text-[11px] font-bold text-[#AFAFAF] dark:text-[#7D94A1]">
+          <p className="px-2 text-[11px] font-bold text-[#AFAFAF] dark:text-[#E5EFF4]">
             مجاني 100% · دون تسجيل
           </p>
         </div>
@@ -153,7 +156,7 @@ const AppShell: React.FC = () => {
             <span className="text-lg font-black text-[#58CC02] whitespace-nowrap">دو-عربي</span>
           </div>
 
-          <div className="hidden text-sm font-extrabold text-[#777777] lg:block dark:text-[#98AEB9]">
+          <div className="hidden text-sm font-extrabold text-[#777777] lg:block dark:text-[#EEF4F8]">
             تعلّم الإنجليزية للناطقين بالعربية
           </div>
 
@@ -179,7 +182,7 @@ const AppShell: React.FC = () => {
             <NavLink
               to="/settings"
               aria-label="الإعدادات"
-              className="flex h-9 w-9 items-center justify-center rounded-xl text-[#777777] hover:bg-[#F7F7F7] lg:hidden dark:text-[#98AEB9] dark:hover:bg-[#1A2B32]"
+              className="flex h-9 w-9 items-center justify-center rounded-xl text-[#777777] hover:bg-[#F7F7F7] lg:hidden dark:text-[#EEF4F8] dark:hover:bg-[#1A2B32]"
             >
               <Settings className="h-5 w-5" />
             </NavLink>
@@ -189,6 +192,7 @@ const AppShell: React.FC = () => {
         <main className="mx-auto max-w-[1180px] px-4 pb-24 pt-5 lg:px-8 lg:pb-10 lg:pt-6">
           <Routes>
             <Route path="/" element={<HomeScreen onToast={pushToast} />} />
+            <Route path="/endless" element={<EndlessScreen onToast={pushToast} />} />
             <Route path="/review" element={<SmartReviewScreen onToast={pushToast} />} />
             <Route path="/tutor" element={<TutorScreen onToast={pushToast} />} />
             <Route path="/neuro" element={<NeuroScreen onToast={pushToast} />} />
@@ -215,7 +219,7 @@ const AppShell: React.FC = () => {
               end={item.to === '/'}
               className={({ isActive }) =>
                 `flex flex-col items-center justify-center gap-0.5 rounded-xl py-1 text-[10px] font-extrabold ${
-                  isActive ? 'text-[#1899D6] dark:text-[#1CB0F6]' : 'text-[#AFAFAF] dark:text-[#7D94A1]'
+                  isActive ? 'text-[#1899D6] dark:text-[#7AD7FF]' : 'text-[#AFAFAF] dark:text-[#E5EFF4]'
                 }`
               }
             >

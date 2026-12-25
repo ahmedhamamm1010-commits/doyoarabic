@@ -35,7 +35,9 @@ export const LessonScreen: React.FC<{ customExercises?: Exercise[]; customTitle?
     toggleHiddenExerciseType,
   } = useUserStore();
 
-  const unit = UNITS.find((u) => u.id === unitId) ?? UNITS[0];
+  const unitIndex = UNITS.findIndex((u) => u.id === unitId);
+  const unit = (unitIndex >= 0 ? UNITS[unitIndex] : UNITS[0]);
+  const nextUnit = unitIndex >= 0 && unitIndex + 1 < UNITS.length ? UNITS[unitIndex + 1] : null;
   const exercises = useMemo(
     () => (customExercises && customExercises.length ? customExercises : getExercisesForUnit(unit.id, settings.hiddenExerciseTypes)),
     [customExercises, unit.id] // eslint-disable-line react-hooks/exhaustive-deps
@@ -53,6 +55,21 @@ export const LessonScreen: React.FC<{ customExercises?: Exercise[]; customTitle?
   const [secondsLeft, setSecondsLeft] = useState(12);
   const startedAtRef = useRef<number>(Date.now());
   const questionStartRef = useRef<number>(Date.now());
+
+  // Reset lesson state cleanly when advancing directly from one stage to the next
+  useEffect(() => {
+    setIndex(0);
+    setUserValue('');
+    setSpeechEval(undefined);
+    setStatus('idle');
+    setCorrectCount(0);
+    setEarnedXp(0);
+    setFloatXpKey(0);
+    setFinished(false);
+    setMilestoneStreak(0);
+    startedAtRef.current = Date.now();
+    questionStartRef.current = Date.now();
+  }, [unit.id, mode]);
 
   const current = exercises[index];
 
@@ -145,10 +162,10 @@ export const LessonScreen: React.FC<{ customExercises?: Exercise[]; customTitle?
       >
         <DuoMascot mood="celebrate" size={130} />
         <div className="space-y-2">
-          <h1 className="text-3xl font-black text-[#FFC800]">
+          <h1 className="text-3xl font-black text-[#CC8800] dark:text-[#FFD966]">
             {milestoneStreak > 0 ? `إنجاز رائع! سلسلة ${milestoneStreak} يوم 🔥` : 'أحسنت! اكتمل الدرس 🎉'}
           </h1>
-          <p className="text-base font-bold text-[#777777] dark:text-[#98AEB9]">{customTitle || unit.titleAr}</p>
+          <p className="text-base font-bold text-[#777777] dark:text-[#EEF4F8]">{customTitle || unit.titleAr}</p>
         </div>
 
         <div className="grid w-full grid-cols-3 gap-3">
@@ -162,13 +179,34 @@ export const LessonScreen: React.FC<{ customExercises?: Exercise[]; customTitle?
           </div>
           <div className="card-duo border-[#1CB0F6] border-b-[#1899D6] bg-[#EDF9FF] p-4 dark:bg-[#123040]">
             <p className="tabular-nums text-2xl font-black text-[#1899D6] dark:text-[#7AD7FF]">{totalSec}ث</p>
-            <p className="text-xs font-extrabold text-[#777777] dark:text-[#A4CFE3]">الوقت</p>
+            <p className="text-xs font-extrabold text-[#777777] dark:text-[#E5F4FC]">الوقت</p>
           </div>
         </div>
 
-        <Button3D size="lg" fullWidth onClick={() => navigate('/')}>
-          متابعة إلى المسار
-        </Button3D>
+        <div className="flex w-full flex-col gap-3">
+          {!customExercises && nextUnit ? (
+            <Button3D
+              size="lg"
+              variant="primary"
+              fullWidth
+              onClick={() => navigate(`/lesson/${nextUnit.id}${mode !== 'normal' ? `?mode=${mode}` : ''}`)}
+            >
+              الانتقال للمرحلة التالية: {nextUnit.titleAr} ←
+            </Button3D>
+          ) : !customExercises ? (
+            <Button3D
+              size="lg"
+              variant="streak"
+              fullWidth
+              onClick={() => navigate('/endless')}
+            >
+              أنهيت المسار الأساسي! تابع في المراحل اللانهائية ∞
+            </Button3D>
+          ) : null}
+          <Button3D size="md" variant="secondary" fullWidth onClick={() => navigate('/')}>
+            العودة إلى المسار
+          </Button3D>
+        </div>
       </motion.div>
     );
   }
@@ -188,7 +226,7 @@ export const LessonScreen: React.FC<{ customExercises?: Exercise[]; customTitle?
           type="button"
           onClick={() => navigate('/')}
           aria-label="إغلاق الدرس"
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[#AFAFAF] hover:bg-[#F7F7F7] hover:text-[#3C3C3C] dark:text-[#98AEB9] dark:hover:bg-[#1A2B32] dark:hover:text-[#F1F7FB] cursor-pointer"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[#AFAFAF] hover:bg-[#F7F7F7] hover:text-[#3C3C3C] dark:text-[#EEF4F8] dark:hover:bg-[#1A2B32] dark:hover:text-white cursor-pointer"
         >
           <X className="h-6 w-6" />
         </button>
@@ -220,7 +258,7 @@ export const LessonScreen: React.FC<{ customExercises?: Exercise[]; customTitle?
       </AnimatePresence>
 
       {/* Exercise Meta */}
-      <div className="mb-3 flex items-center justify-between text-xs font-bold text-[#777777] dark:text-[#98AEB9]">
+      <div className="mb-3 flex items-center justify-between text-xs font-bold text-[#777777] dark:text-[#EEF4F8]">
         <span>
           {EXERCISE_TYPE_LABELS[current.type] || 'تمرين'} · {current.topic}
         </span>
@@ -233,7 +271,7 @@ export const LessonScreen: React.FC<{ customExercises?: Exercise[]; customTitle?
       <div className="mb-6 flex items-start gap-3">
         <DuoMascot mood={status === 'correct' ? 'happy' : status === 'wrong' ? 'sad' : 'thinking'} size={62} />
         <div className="flex-1 rounded-2xl border-2 border-[#E5E5E5] bg-white px-4 py-3 dark:border-[#37464F] dark:bg-[#1A2B32]">
-          <h2 className="text-lg font-black text-[#3C3C3C] sm:text-xl leading-snug dark:text-[#F1F7FB]">{current.promptAr}</h2>
+          <h2 className="text-lg font-black text-[#3C3C3C] sm:text-xl leading-snug dark:text-white">{current.promptAr}</h2>
         </div>
       </div>
 
@@ -254,11 +292,11 @@ export const LessonScreen: React.FC<{ customExercises?: Exercise[]; customTitle?
 
       {/* Dialect Comparison Note when available */}
       {(current.dialectUs || current.dialectUk) && (
-        <div className="mt-5 flex flex-wrap items-center gap-3 rounded-xl bg-[#F7F7F7] px-3 py-2 text-xs font-bold text-[#777777] dark:bg-[#1A2B32] dark:text-[#98AEB9]">
+        <div className="mt-5 flex flex-wrap items-center gap-3 rounded-xl bg-[#F7F7F7] px-3 py-2 text-xs font-bold text-[#777777] dark:bg-[#1A2B32] dark:text-[#EEF4F8]">
           <Volume2 className="h-4 w-4 text-[#1CB0F6]" />
-          {current.dialectUs && <span>US: <strong className="font-en text-[#3C3C3C] dark:text-[#F1F7FB]">{current.dialectUs}</strong></span>}
-          {current.dialectUk && <span>UK: <strong className="font-en text-[#3C3C3C] dark:text-[#F1F7FB]">{current.dialectUk}</strong></span>}
-          {current.dialectAu && <span>AU: <strong className="font-en text-[#3C3C3C] dark:text-[#F1F7FB]">{current.dialectAu}</strong></span>}
+          {current.dialectUs && <span>US: <strong className="font-en text-[#3C3C3C] dark:text-white">{current.dialectUs}</strong></span>}
+          {current.dialectUk && <span>UK: <strong className="font-en text-[#3C3C3C] dark:text-white">{current.dialectUk}</strong></span>}
+          {current.dialectAu && <span>AU: <strong className="font-en text-[#3C3C3C] dark:text-white">{current.dialectAu}</strong></span>}
         </div>
       )}
 
@@ -271,7 +309,7 @@ export const LessonScreen: React.FC<{ customExercises?: Exercise[]; customTitle?
               toggleHiddenExerciseType(current.type);
               handleContinue();
             }}
-            className="inline-flex items-center gap-1 text-xs font-bold text-[#AFAFAF] hover:text-[#777777] cursor-pointer"
+            className="inline-flex items-center gap-1 text-xs font-bold text-[#AFAFAF] hover:text-[#777777] dark:text-[#E5EFF4] dark:hover:text-white cursor-pointer"
           >
             <Flag className="h-3.5 w-3.5" />
             تخطي هذا النوع مستقبلًا

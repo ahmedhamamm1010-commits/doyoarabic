@@ -85,10 +85,10 @@ export const EnterprisePersonalizeScreen: React.FC<{ onToast: (m: string, k?: 's
   return (
     <div className="space-y-6 pb-8">
       <div>
-        <h1 className="text-2xl font-black text-[#3C3C3C] dark:text-[#F1F7FB]">
+        <h1 className="text-2xl font-black text-[#3C3C3C] dark:text-white">
           دليل الـ 100 ميزة، التخصيص المتقدم، ولوحة الفرق
         </h1>
-        <p className="text-sm font-bold text-[#777777] dark:text-[#98AEB9]">
+        <p className="text-sm font-bold text-[#777777] dark:text-[#EEF4F8]">
           كل ميزة مسجّلة بالاسم وطريقة العمل والشرح مع إمكانية التشغيل المباشر وحفظ محلي كامل
         </p>
       </div>
@@ -106,7 +106,7 @@ export const EnterprisePersonalizeScreen: React.FC<{ onToast: (m: string, k?: 's
               type="button"
               onClick={() => setTab(t.id as typeof tab)}
               className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-extrabold cursor-pointer ${
-                tab === t.id ? 'bg-white text-[#1899D6] border border-[#E5E5E5] dark:bg-[#131F24] dark:border-[#37464F]' : 'text-[#777777] dark:text-[#98AEB9]'
+                tab === t.id ? 'bg-white text-[#1899D6] border border-[#E5E5E5] dark:bg-[#131F24] dark:border-[#37464F]' : 'text-[#777777] dark:text-[#EEF4F8]'
               }`}
             >
               <Icon className="h-4 w-4" />
@@ -120,19 +120,19 @@ export const EnterprisePersonalizeScreen: React.FC<{ onToast: (m: string, k?: 's
         <div className="space-y-4">
           <div className="flex flex-col gap-3 sm:flex-row">
             <div className="relative flex-1">
-              <Search className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#AFAFAF]" />
+              <Search className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#AFAFAF] dark:text-[#E5EFF4]" />
               <input
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="ابحث برقم أو اسم أي ميزة من 1 إلى 100..."
-                className="w-full rounded-xl border-2 border-[#E5E5E5] bg-white py-2.5 pr-10 pl-3 text-sm font-bold focus:border-[#1CB0F6] focus:outline-none dark:border-[#37464F] dark:bg-[#1A2B32] dark:text-[#F1F7FB]"
+                className="w-full rounded-xl border-2 border-[#E5E5E5] bg-white py-2.5 pr-10 pl-3 text-sm font-bold focus:border-[#1CB0F6] focus:outline-none dark:border-[#37464F] dark:bg-[#1A2B32] dark:text-white"
               />
             </div>
             <select
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value)}
-              className="rounded-xl border-2 border-[#E5E5E5] bg-white px-3 py-2.5 text-sm font-bold dark:border-[#37464F] dark:bg-[#1A2B32] dark:text-[#F1F7FB]"
+              className="rounded-xl border-2 border-[#E5E5E5] bg-white px-3 py-2.5 text-sm font-bold dark:border-[#37464F] dark:bg-[#1A2B32] dark:text-white"
             >
               {categories.map((c) => (
                 <option key={c} value={c}>{c}</option>
@@ -140,7 +140,7 @@ export const EnterprisePersonalizeScreen: React.FC<{ onToast: (m: string, k?: 's
             </select>
           </div>
 
-          <p className="text-xs font-bold text-[#777777] dark:text-[#98AEB9]">
+          <p className="text-xs font-bold text-[#777777] dark:text-[#EEF4F8]">
             عرض {filteredCatalog.length} من 100 ميزة احترافية
           </p>
 
@@ -148,15 +148,15 @@ export const EnterprisePersonalizeScreen: React.FC<{ onToast: (m: string, k?: 's
             {filteredCatalog.map((f) => (
               <Card key={f.id} padding="sm" className="flex flex-col justify-between gap-2.5">
                 <div className="space-y-1">
-                  <div className="flex items-center justify-between gap-2 text-xs font-bold text-[#777777] dark:text-[#98AEB9]">
+                  <div className="flex items-center justify-between gap-2 text-xs font-bold text-[#777777] dark:text-[#EEF4F8]">
                     <span>{f.category}</span>
                     <span className="tabular-nums font-black text-[#1CB0F6]">#{f.id}</span>
                   </div>
                   <h3 className="text-base font-black">{f.name}</h3>
-                  <p className="text-xs font-bold text-[#3C3C3C] dark:text-[#D5E6EF]">
+                  <p className="text-xs font-bold text-[#3C3C3C] dark:text-[#FFFFFF]">
                     <strong>طريقة العمل:</strong> {f.howItWorks}
                   </p>
-                  <p className="text-xs font-bold text-[#777777] dark:text-[#98AEB9]">
+                  <p className="text-xs font-bold text-[#777777] dark:text-[#EEF4F8]">
                     <strong>الشرح:</strong> {f.explanation}
                   </p>
                 </div>
@@ -185,7 +185,7 @@ export const EnterprisePersonalizeScreen: React.FC<{ onToast: (m: string, k?: 's
                   className={`btn-3d p-3 text-right ${
                     chronotype === c.id
                       ? 'border-[#58A700] bg-[#58CC02] text-white'
-                      : 'border-2 border-[#E5E5E5] border-b-[#CFCFCF] bg-white text-[#3C3C3C] dark:border-[#37464F] dark:bg-[#131F24] dark:text-[#F1F7FB]'
+                      : 'border-2 border-[#E5E5E5] border-b-[#CFCFCF] bg-white text-[#3C3C3C] dark:border-[#37464F] dark:bg-[#131F24] dark:text-white'
                   }`}
                 >
                   <p className="text-sm font-black">{c.name}</p>
@@ -201,7 +201,7 @@ export const EnterprisePersonalizeScreen: React.FC<{ onToast: (m: string, k?: 's
           <Card className="space-y-4">
             <h2 className="text-lg font-black">التعلّم السياقي، الطاقة، المزاج، والطقس (#91–#94)</h2>
             <div className="space-y-2">
-              <p className="text-xs font-extrabold text-[#777777] dark:text-[#98AEB9]">مكانك الحالي:</p>
+              <p className="text-xs font-extrabold text-[#777777] dark:text-[#EEF4F8]">مكانك الحالي:</p>
               <div className="flex flex-wrap gap-2">
                 {(['home', 'work', 'commute', 'cafe'] as ContextPlace[]).map((p) => (
                   <Button3D key={p} size="sm" variant={contextPlace === p ? 'accent' : 'secondary'} onClick={() => setContextPlace(p)}>
@@ -211,7 +211,7 @@ export const EnterprisePersonalizeScreen: React.FC<{ onToast: (m: string, k?: 's
               </div>
             </div>
             <div className="space-y-2">
-              <p className="text-xs font-extrabold text-[#777777] dark:text-[#98AEB9]">مستوى الطاقة:</p>
+              <p className="text-xs font-extrabold text-[#777777] dark:text-[#EEF4F8]">مستوى الطاقة:</p>
               <div className="flex flex-wrap gap-2">
                 {(['high', 'medium', 'low'] as EnergyLevel[]).map((e) => (
                   <Button3D key={e} size="sm" variant={energyLevel === e ? 'primary' : 'secondary'} onClick={() => setEnergyLevel(e)}>
@@ -221,7 +221,7 @@ export const EnterprisePersonalizeScreen: React.FC<{ onToast: (m: string, k?: 's
               </div>
             </div>
             <div className="space-y-2">
-              <p className="text-xs font-extrabold text-[#777777] dark:text-[#98AEB9]">المزاج (#93) والطقس (#92):</p>
+              <p className="text-xs font-extrabold text-[#777777] dark:text-[#EEF4F8]">المزاج (#93) والطقس (#92):</p>
               <div className="flex flex-wrap gap-2">
                 {(['playful', 'calm', 'anxious', 'focused', 'tired'] as MoodChoice[]).map((m) => (
                   <button
@@ -229,7 +229,7 @@ export const EnterprisePersonalizeScreen: React.FC<{ onToast: (m: string, k?: 's
                     type="button"
                     onClick={() => setCurrentMood(m)}
                     className={`rounded-xl border-2 px-3 py-1.5 text-xs font-bold cursor-pointer ${
-                      currentMood === m ? 'border-[#CE82FF] bg-[#F7EBFF] text-[#A55EDB] dark:bg-[#2F1E3F]' : 'border-[#E5E5E5] dark:border-[#37464F]'
+                      currentMood === m ? 'border-[#CE82FF] bg-[#F7EBFF] text-[#A55EDB] dark:bg-[#2F1E3F] dark:text-[#DDA8FF]' : 'border-[#E5E5E5] dark:border-[#37464F] dark:text-white'
                     }`}
                   >
                     {m === 'playful' ? 'مرح' : m === 'calm' ? 'هادئ' : m === 'anxious' ? 'قلق' : m === 'focused' ? 'مركز' : 'متعب'}
@@ -251,7 +251,7 @@ export const EnterprisePersonalizeScreen: React.FC<{ onToast: (m: string, k?: 's
 
           <Card className="lg:col-span-2 space-y-2.5">
             <h2 className="text-lg font-black">بناء الحلقة العادية Habit Loop وإعادة الالتزام (#98 / #99)</h2>
-            <p className="text-xs font-bold text-[#777777] dark:text-[#98AEB9]">
+            <p className="text-xs font-bold text-[#777777] dark:text-[#EEF4F8]">
               الإشارة (وقتك الأمثل: {activeChrono.bestTime}) ← الروتين (درس 5 دقائق) ← المكافأة (XP + كونفيتي) ← التكرار ({Math.max(habitLoopDays, streak)} أيام).
             </p>
             <ProgressBar value={Math.min(21, Math.max(habitLoopDays, streak))} max={21} height={14} />
@@ -262,7 +262,7 @@ export const EnterprisePersonalizeScreen: React.FC<{ onToast: (m: string, k?: 's
       {tab === 'b2b' && (
         <div className="space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm font-bold text-[#777777] dark:text-[#98AEB9]">
+            <p className="text-sm font-bold text-[#777777] dark:text-[#EEF4F8]">
               محاكاة محلية كاملة لإدارة تعلّم الفرق والموارد البشرية دون خادم أو تسجيل فعلي.
             </p>
             <Button3D variant="accent" size="sm" onClick={exportTeamPdf}>
@@ -273,19 +273,19 @@ export const EnterprisePersonalizeScreen: React.FC<{ onToast: (m: string, k?: 's
 
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             <Card padding="sm">
-              <p className="text-xs font-bold text-[#777777] dark:text-[#98AEB9]">أعضاء الفريق</p>
+              <p className="text-xs font-bold text-[#777777] dark:text-[#EEF4F8]">أعضاء الفريق</p>
               <p className="tabular-nums text-2xl font-black text-[#1CB0F6]">{teamMembers.length}</p>
             </Card>
             <Card padding="sm">
-              <p className="text-xs font-bold text-[#777777] dark:text-[#98AEB9]">متوسط الدقة (#80)</p>
+              <p className="text-xs font-bold text-[#777777] dark:text-[#EEF4F8]">متوسط الدقة (#80)</p>
               <p className="tabular-nums text-2xl font-black text-[#58CC02]">{avgTeamAcc}%</p>
             </Card>
             <Card padding="sm">
-              <p className="text-xs font-bold text-[#777777] dark:text-[#98AEB9]">معيار الصناعة (#85)</p>
+              <p className="text-xs font-bold text-[#777777] dark:text-[#EEF4F8]">معيار الصناعة (#85)</p>
               <p className="tabular-nums text-2xl font-black text-[#FF9600]">82%</p>
             </Card>
             <Card padding="sm">
-              <p className="text-xs font-bold text-[#777777] dark:text-[#98AEB9]">حالة SSO (#81)</p>
+              <p className="text-xs font-bold text-[#777777] dark:text-[#EEF4F8]">حالة SSO (#81)</p>
               <p className="text-lg font-black text-[#CE82FF]">{ssoProvider === 'none' ? 'محاكاة جاهزة' : ssoProvider.toUpperCase()}</p>
             </Card>
           </div>
@@ -298,10 +298,10 @@ export const EnterprisePersonalizeScreen: React.FC<{ onToast: (m: string, k?: 's
                   <div key={m.id} className="flex items-center justify-between rounded-xl bg-[#F7F7F7] px-3 py-2.5 text-sm font-bold dark:bg-[#131F24]">
                     <div>
                       <p className="font-black">{m.name}</p>
-                      <p className="text-xs text-[#777777] dark:text-[#98AEB9]">{m.role} · {m.department}</p>
+                      <p className="text-xs text-[#777777] dark:text-[#EEF4F8]">{m.role} · {m.department}</p>
                     </div>
                     <div className="tabular-nums text-xs font-black">
-                      <span className="text-[#58CC02]">{m.accuracy}%</span> · <span className="text-[#D9A700]">{m.xp} XP</span>
+                      <span className="text-[#58CC02] dark:text-[#9CFF57]">{m.accuracy}%</span> · <span className="text-[#D9A700] dark:text-[#FFD966]">{m.xp} XP</span>
                     </div>
                   </div>
                 ))}

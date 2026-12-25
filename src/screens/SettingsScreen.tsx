@@ -50,8 +50,8 @@ export const SettingsScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'er
   }) => (
     <div className="flex items-center justify-between gap-4 border-b border-[#E5E5E5] py-3.5 last:border-b-0 dark:border-[#37464F]">
       <div>
-        <p className="font-extrabold text-[#3C3C3C] dark:text-[#F1F7FB]">{title}</p>
-        <p className="text-xs font-bold text-[#777777] dark:text-[#98AEB9]">{desc}</p>
+        <p className="font-extrabold text-[#3C3C3C] dark:text-white">{title}</p>
+        <p className="text-xs font-bold text-[#777777] dark:text-[#EEF4F8]">{desc}</p>
       </div>
       <button
         type="button"
@@ -76,23 +76,23 @@ export const SettingsScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'er
     <div className="mx-auto max-w-3xl space-y-6 pb-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-black text-[#3C3C3C] dark:text-[#F1F7FB]">الإعدادات والتخصيص</h1>
-          <p className="text-sm font-bold text-[#777777] dark:text-[#98AEB9]">كل بياناتك محفوظة محليًا في متصفحك (IndexedDB) بدون حسابات</p>
+          <h1 className="text-2xl font-black text-[#3C3C3C] dark:text-white">الإعدادات والتخصيص</h1>
+          <p className="text-sm font-bold text-[#777777] dark:text-[#EEF4F8]">كل بياناتك محفوظة محليًا في متصفحك (IndexedDB) بدون حسابات</p>
         </div>
         <PWAInstallButton />
       </div>
 
       {/* Appearance: Light / Dark Mode */}
       <Card className="space-y-3">
-        <h2 className="text-lg font-black text-[#3C3C3C] dark:text-[#F1F7FB]">المظهر (الوضع الفاتح / الداكن)</h2>
+        <h2 className="text-lg font-black text-[#3C3C3C] dark:text-white">المظهر (الوضع الفاتح / الداكن)</h2>
         <div className="grid grid-cols-2 gap-3">
           <button
             type="button"
             onClick={() => setTheme('light')}
             className={`btn-3d flex items-center justify-center gap-2 border-2 p-3.5 font-extrabold ${
               theme === 'light'
-                ? 'border-[#1899D6] bg-[#DDF4FF] text-[#1899D6]'
-                : 'border-[#E5E5E5] border-b-[#CFCFCF] bg-white text-[#3C3C3C] dark:border-[#37464F] dark:border-b-[#24323A] dark:bg-[#131F24] dark:text-[#98AEB9]'
+                ? 'border-[#1899D6] bg-[#DDF4FF] text-[#1899D6] dark:border-[#1CB0F6] dark:bg-[#12384D] dark:text-[#7AD7FF]'
+                : 'border-[#E5E5E5] border-b-[#CFCFCF] bg-white text-[#3C3C3C] dark:border-[#37464F] dark:border-b-[#24323A] dark:bg-[#131F24] dark:text-[#EEF4F8]'
             }`}
           >
             <Sun className="h-5 w-5" />
@@ -104,7 +104,7 @@ export const SettingsScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'er
             className={`btn-3d flex items-center justify-center gap-2 border-2 p-3.5 font-extrabold ${
               theme === 'dark'
                 ? 'border-[#1CB0F6] bg-[#12384D] text-[#7AD7FF]'
-                : 'border-[#E5E5E5] border-b-[#CFCFCF] bg-white text-[#3C3C3C] dark:border-[#37464F] dark:bg-[#131F24] dark:text-[#98AEB9]'
+                : 'border-[#E5E5E5] border-b-[#CFCFCF] bg-white text-[#3C3C3C] dark:border-[#37464F] dark:border-b-[#24323A] dark:bg-[#131F24] dark:text-[#EEF4F8]'
             }`}
           >
             <Moon className="h-5 w-5" />
@@ -115,23 +115,23 @@ export const SettingsScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'er
 
       {/* Learner profile */}
       <Card className="space-y-4">
-        <h2 className="text-lg font-black text-[#3C3C3C] dark:text-[#F1F7FB]">ملف المتعلّم المحلي</h2>
+        <h2 className="text-lg font-black text-[#3C3C3C] dark:text-white">ملف المتعلّم المحلي</h2>
         <div className="grid gap-4 sm:grid-cols-2">
-          <label className="space-y-1.5 text-sm font-bold text-[#3C3C3C] dark:text-[#F1F7FB]">
+          <label className="space-y-1.5 text-sm font-bold text-[#3C3C3C] dark:text-white">
             <span>الاسم (يظهر في الشهادات)</span>
             <input
               type="text"
               value={settings.learnerName}
               onChange={(e) => updateSettings({ learnerName: e.target.value })}
-              className="w-full rounded-xl border-2 border-[#E5E5E5] bg-[#F7F7F7] px-3 py-2.5 font-bold text-[#3C3C3C] focus:border-[#1CB0F6] focus:bg-white focus:outline-none dark:border-[#37464F] dark:bg-[#131F24] dark:text-[#F1F7FB] dark:focus:bg-[#1A2B32]"
+              className="w-full rounded-xl border-2 border-[#E5E5E5] bg-[#F7F7F7] px-3 py-2.5 font-bold text-[#3C3C3C] focus:border-[#1CB0F6] focus:bg-white focus:outline-none dark:border-[#37464F] dark:bg-[#131F24] dark:text-white dark:focus:bg-[#1A2B32]"
             />
           </label>
-          <label className="space-y-1.5 text-sm font-bold text-[#3C3C3C] dark:text-[#F1F7FB]">
+          <label className="space-y-1.5 text-sm font-bold text-[#3C3C3C] dark:text-white">
             <span>الهدف اليومي (XP)</span>
             <select
               value={settings.dailyGoalXp}
               onChange={(e) => updateSettings({ dailyGoalXp: Number(e.target.value) })}
-              className="w-full rounded-xl border-2 border-[#E5E5E5] bg-[#F7F7F7] px-3 py-2.5 font-bold text-[#3C3C3C] focus:border-[#1CB0F6] focus:outline-none dark:border-[#37464F] dark:bg-[#131F24] dark:text-[#F1F7FB]"
+              className="w-full rounded-xl border-2 border-[#E5E5E5] bg-[#F7F7F7] px-3 py-2.5 font-bold text-[#3C3C3C] focus:border-[#1CB0F6] focus:outline-none dark:border-[#37464F] dark:bg-[#131F24] dark:text-white"
             >
               <option value={20}>خفيف — 20 XP</option>
               <option value={50}>عادي — 50 XP</option>
@@ -142,7 +142,7 @@ export const SettingsScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'er
         </div>
 
         <div className="space-y-2">
-          <p className="text-sm font-bold text-[#3C3C3C] dark:text-[#F1F7FB]">مستوى CEFR المستهدف</p>
+          <p className="text-sm font-bold text-[#3C3C3C] dark:text-white">مستوى CEFR المستهدف</p>
           <div className="flex flex-wrap gap-2">
             {(['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as CefrLevel[]).map((lvl) => (
               <button
@@ -152,7 +152,7 @@ export const SettingsScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'er
                 className={`btn-3d font-en px-4 py-2 text-sm font-black ${
                   cefrLevel === lvl
                     ? 'border-[#1899D6] bg-[#1CB0F6] text-white'
-                    : 'border-2 border-[#E5E5E5] border-b-[#CFCFCF] bg-white text-[#3C3C3C] dark:border-[#37464F] dark:border-b-[#24323A] dark:bg-[#131F24] dark:text-[#F1F7FB]'
+                    : 'border-2 border-[#E5E5E5] border-b-[#CFCFCF] bg-white text-[#3C3C3C] dark:border-[#37464F] dark:border-b-[#24323A] dark:bg-[#131F24] dark:text-white'
                 }`}
               >
                 {lvl}
@@ -166,40 +166,40 @@ export const SettingsScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'er
       <Card className="space-y-4">
         <div className="flex items-center gap-2">
           <Volume2 className="h-5 w-5 text-[#1CB0F6]" />
-          <h2 className="text-lg font-black text-[#3C3C3C] dark:text-[#F1F7FB]">الصوت واللهجة والمعلم الذكي</h2>
+          <h2 className="text-lg font-black text-[#3C3C3C] dark:text-white">الصوت واللهجة والمعلم الذكي</h2>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-3">
-          <label className="space-y-1.5 text-sm font-bold text-[#3C3C3C] dark:text-[#F1F7FB]">
+          <label className="space-y-1.5 text-sm font-bold text-[#3C3C3C] dark:text-white">
             <span>سرعة النطق</span>
             <select
               value={settings.voiceSpeed}
               onChange={(e) => updateSettings({ voiceSpeed: e.target.value as 'normal' | 'slow' | 'ultra_slow' })}
-              className="w-full rounded-xl border-2 border-[#E5E5E5] bg-[#F7F7F7] px-3 py-2.5 font-bold text-[#3C3C3C] dark:border-[#37464F] dark:bg-[#131F24] dark:text-[#F1F7FB]"
+              className="w-full rounded-xl border-2 border-[#E5E5E5] bg-[#F7F7F7] px-3 py-2.5 font-bold text-[#3C3C3C] dark:border-[#37464F] dark:bg-[#131F24] dark:text-white"
             >
               <option value="normal">عادي (1.0x)</option>
               <option value="slow">بطيء (0.75x)</option>
               <option value="ultra_slow">بطيء جدًا (0.5x)</option>
             </select>
           </label>
-          <label className="space-y-1.5 text-sm font-bold text-[#3C3C3C] dark:text-[#F1F7FB]">
+          <label className="space-y-1.5 text-sm font-bold text-[#3C3C3C] dark:text-white">
             <span>اللهجة</span>
             <select
               value={settings.accent}
               onChange={(e) => updateSettings({ accent: e.target.value as AccentType })}
-              className="w-full rounded-xl border-2 border-[#E5E5E5] bg-[#F7F7F7] px-3 py-2.5 font-bold text-[#3C3C3C] dark:border-[#37464F] dark:bg-[#131F24] dark:text-[#F1F7FB]"
+              className="w-full rounded-xl border-2 border-[#E5E5E5] bg-[#F7F7F7] px-3 py-2.5 font-bold text-[#3C3C3C] dark:border-[#37464F] dark:bg-[#131F24] dark:text-white"
             >
               <option value="en-US">الأمريكية (US)</option>
               <option value="en-GB">البريطانية (UK)</option>
               <option value="en-AU">الأسترالية (AU)</option>
             </select>
           </label>
-          <label className="space-y-1.5 text-sm font-bold text-[#3C3C3C] dark:text-[#F1F7FB]">
+          <label className="space-y-1.5 text-sm font-bold text-[#3C3C3C] dark:text-white">
             <span>شخصية المعلم</span>
             <select
               value={settings.tutorPersona}
               onChange={(e) => updateSettings({ tutorPersona: e.target.value as TutorPersona })}
-              className="w-full rounded-xl border-2 border-[#E5E5E5] bg-[#F7F7F7] px-3 py-2.5 font-bold text-[#3C3C3C] dark:border-[#37464F] dark:bg-[#131F24] dark:text-[#F1F7FB]"
+              className="w-full rounded-xl border-2 border-[#E5E5E5] bg-[#F7F7F7] px-3 py-2.5 font-bold text-[#3C3C3C] dark:border-[#37464F] dark:bg-[#131F24] dark:text-white"
             >
               <option value="friendly">ودود ومشجع</option>
               <option value="strict">دقيق ومنضبط</option>
@@ -247,9 +247,9 @@ export const SettingsScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'er
       <Card className="space-y-4">
         <div className="flex items-center gap-2">
           <ShieldCheck className="h-5 w-5 text-[#58CC02]" />
-          <h2 className="text-lg font-black text-[#3C3C3C] dark:text-[#F1F7FB]">النسخ الاحتياطي ونقل التقدم</h2>
+          <h2 className="text-lg font-black text-[#3C3C3C] dark:text-white">النسخ الاحتياطي ونقل التقدم</h2>
         </div>
-        <p className="text-xs font-bold text-[#777777] dark:text-[#98AEB9]">
+        <p className="text-xs font-bold text-[#777777] dark:text-[#EEF4F8]">
           صدّر كل نقاطك وسجلك وبطاقاتك كملف JSON واحفظه أو استورده على أي جهاز آخر بضغطة واحدة.
         </p>
         <div className="flex flex-wrap gap-3">
@@ -270,7 +270,7 @@ export const SettingsScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'er
       </Card>
 
       <Modal open={confirmReset} onClose={() => setConfirmReset(false)} title="تأكيد إعادة التعيين">
-        <p className="text-sm font-bold text-[#777777] dark:text-[#98AEB9]">
+        <p className="text-sm font-bold text-[#777777] dark:text-[#EEF4F8]">
           هل أنت متأكد من حذف جميع الدروس المكتملة والنقاط والبطاقات المحلية؟ يُنصح بتصدير نسخة احتياطية أولًا.
         </p>
         <div className="mt-5 flex gap-3">

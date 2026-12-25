@@ -43,10 +43,10 @@ export const CultureContentScreen: React.FC = () => {
   return (
     <div className="space-y-6 pb-8">
       <div>
-        <h1 className="text-2xl font-black text-[#3C3C3C] dark:text-[#F1F7FB]">
+        <h1 className="text-2xl font-black text-[#3C3C3C] dark:text-white">
           المحتوى المتقدم والثقافة وأصول اللغة
         </h1>
-        <p className="text-sm font-bold text-[#777777] dark:text-[#98AEB9]">
+        <p className="text-sm font-bold text-[#777777] dark:text-[#EEF4F8]">
           الميزات #41–#50 و #69–#78: بودكاست، قصص متشعبة، مانغا، قانون/طب/مال، أصول الكلمات، وتاريخ الإنجليزية
         </p>
       </div>
@@ -64,7 +64,7 @@ export const CultureContentScreen: React.FC = () => {
               type="button"
               onClick={() => setTab(t.id as typeof tab)}
               className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-extrabold cursor-pointer ${
-                tab === t.id ? 'bg-white text-[#58A700] border border-[#E5E5E5] dark:bg-[#131F24] dark:border-[#37464F]' : 'text-[#777777] dark:text-[#98AEB9]'
+                tab === t.id ? 'bg-white text-[#58A700] border border-[#E5E5E5] dark:bg-[#131F24] dark:border-[#37464F]' : 'text-[#777777] dark:text-[#EEF4F8]'
               }`}
             >
               <Icon className="h-4 w-4" />
@@ -80,7 +80,7 @@ export const CultureContentScreen: React.FC = () => {
           <Card className="space-y-3">
             <h2 className="text-lg font-black">قصة تفاعلية متشعبة (#43)</h2>
             <p className="font-en text-base font-extrabold">{storyNode.textEn}</p>
-            <p className="text-sm font-bold text-[#777777] dark:text-[#98AEB9]">{storyNode.textAr}</p>
+            <p className="text-sm font-bold text-[#777777] dark:text-[#EEF4F8]">{storyNode.textAr}</p>
             <div className="flex flex-wrap gap-2">
               {storyNode.choices.map((ch) => (
                 <Button3D key={ch.label} variant="accent" size="sm" onClick={() => setNodeKey(ch.next)}>
@@ -101,7 +101,7 @@ export const CultureContentScreen: React.FC = () => {
                 <Headphones className="h-5 w-5" />
                 <h3 className="font-black">درس بودكاست (#41)</h3>
               </div>
-              <p className="text-xs font-bold text-[#777777] dark:text-[#98AEB9]">"How habits shape fluency" — حوار ثنائي المتحدثين مع ملخص.</p>
+              <p className="text-xs font-bold text-[#777777] dark:text-[#EEF4F8]">"How habits shape fluency" — حوار ثنائي المتحدثين مع ملخص.</p>
               <Button3D size="sm" variant="accent" onClick={() => playEnglishSpeech('Welcome back! Today we explore how tiny daily habits build lasting English fluency.', { accent: settings.accent })}>
                 تشغيل الحلقة
               </Button3D>
@@ -112,7 +112,7 @@ export const CultureContentScreen: React.FC = () => {
                 <h3 className="font-black">إنجليزية قانونية (#47)</h3>
               </div>
               <p className="font-en text-xs font-extrabold">Liability · Clause · Compliance · Indemnity</p>
-              <p className="text-xs font-bold text-[#777777] dark:text-[#98AEB9]">المسؤولية القانونية · بند · امتثال · تعويض</p>
+              <p className="text-xs font-bold text-[#777777] dark:text-[#EEF4F8]">المسؤولية القانونية · بند · امتثال · تعويض</p>
             </Card>
             <Card className="space-y-2">
               <div className="flex items-center gap-2 text-[#58CC02]">
@@ -120,26 +120,26 @@ export const CultureContentScreen: React.FC = () => {
                 <h3 className="font-black">دراسة حالة طبية (#48)</h3>
               </div>
               <p className="font-en text-xs font-extrabold">Differential diagnosis · Vital signs · Prognosis</p>
-              <p className="text-xs font-bold text-[#777777] dark:text-[#98AEB9]">تشخيص تفريقي · علامات حيوية · مآل المرض</p>
+              <p className="text-xs font-bold text-[#777777] dark:text-[#EEF4F8]">تشخيص تفريقي · علامات حيوية · مآل المرض</p>
             </Card>
             <Card className="space-y-2">
-              <div className="flex items-center gap-2 text-[#FFC800]">
+              <div className="flex items-center gap-2 text-[#B87300] dark:text-[#FFD966]">
                 <Landmark className="h-5 w-5" />
                 <h3 className="font-black">إنجليزية مالية (#49)</h3>
               </div>
               <p className="font-en text-xs font-extrabold">Revenue · Equity · Liquidity · Dividend</p>
-              <p className="text-xs font-bold text-[#777777] dark:text-[#98AEB9]">إيرادات · حقوق ملكية · سيولة · توزيعات أرباح</p>
+              <p className="text-xs font-bold text-[#777777] dark:text-[#EEF4F8]">إيرادات · حقوق ملكية · سيولة · توزيعات أرباح</p>
             </Card>
             <Card className="space-y-2">
               <h3 className="font-black">مانغا وكوميكس (#44)</h3>
-              <div className="rounded-xl border-2 border-[#3C3C3C] bg-[#FFF5CC] p-3 text-center text-[#3C3C3C]">
+              <div className="rounded-xl border-2 border-[#3C3C3C] bg-[#FFF5CC] p-3 text-center text-[#3C3C3C] dark:border-[#FFC800] dark:bg-[#3A3012] dark:text-white">
                 <p className="font-en font-black">"Wait… did we just miss the train?!"</p>
                 <p className="text-xs font-bold">انتظر… هل فاتنا القطار للتو؟</p>
               </div>
             </Card>
             <Card className="space-y-2">
               <h3 className="font-black">تحليل إعلامي وأكاديمي (#45 / #46)</h3>
-              <p className="text-xs font-bold text-[#777777] dark:text-[#98AEB9]">
+              <p className="text-xs font-bold text-[#777777] dark:text-[#EEF4F8]">
                 تعرف على لغة العناوين الصحفية المختصرة ومفردات الأوراق البحثية مثل <span className="font-en font-extrabold">whereas, empirical, imply</span>.
               </p>
             </Card>
@@ -157,7 +157,7 @@ export const CultureContentScreen: React.FC = () => {
                 <div key={d.dialect} className="rounded-xl border-2 border-[#E5E5E5] p-3 dark:border-[#37464F]">
                   <p className="text-xs font-black text-[#1CB0F6]">{d.dialect}</p>
                   <p className="font-en mt-1 text-sm font-extrabold">"{d.phrase}"</p>
-                  <p className="mt-1 text-xs font-bold text-[#777777] dark:text-[#98AEB9]">{d.meaningAr}</p>
+                  <p className="mt-1 text-xs font-bold text-[#777777] dark:text-[#EEF4F8]">{d.meaningAr}</p>
                 </div>
               ))}
             </div>
@@ -181,7 +181,7 @@ export const CultureContentScreen: React.FC = () => {
               {LITERARY_EXCERPTS.map((l) => (
                 <div key={l.author} className="rounded-xl bg-[#F7F7F7] p-3 dark:bg-[#131F24]">
                   <p className="font-en text-sm font-extrabold">"{l.text}"</p>
-                  <p className="mt-1 text-xs font-bold text-[#58A700]">{l.ar}</p>
+                  <p className="mt-1 text-xs font-bold text-[#58A700] dark:text-[#9CFF57]">{l.ar}</p>
                   <p className="font-en mt-1 text-[11px] font-bold opacity-70">— {l.author}</p>
                 </div>
               ))}
@@ -199,7 +199,7 @@ export const CultureContentScreen: React.FC = () => {
                 <div key={s.decade} className="rounded-xl border-2 border-[#E5E5E5] p-3 text-center dark:border-[#37464F]">
                   <p className="font-en text-xs font-black text-[#FF9600]">{s.decade}</p>
                   <p className="font-en mt-1 text-xs font-extrabold">{s.word}</p>
-                  <p className="mt-1 text-[11px] font-bold text-[#777777] dark:text-[#98AEB9]">{s.meaningAr}</p>
+                  <p className="mt-1 text-[11px] font-bold text-[#777777] dark:text-[#EEF4F8]">{s.meaningAr}</p>
                 </div>
               ))}
             </div>
@@ -216,7 +216,7 @@ export const CultureContentScreen: React.FC = () => {
               {ETYMOLOGY_TREES.map((e) => (
                 <div key={e.word} className="rounded-xl border-2 border-[#E5E5E5] p-4 space-y-2 dark:border-[#37464F]">
                   <p className="font-en text-xl font-black text-[#1CB0F6]">{e.word}</p>
-                  <p className="text-xs font-extrabold text-[#58A700]">{e.root}</p>
+                  <p className="text-xs font-extrabold text-[#58A700] dark:text-[#9CFF57]">{e.root}</p>
                   <div className="flex flex-wrap items-center gap-1.5 text-xs font-bold">
                     {e.steps.map((st, idx) => (
                       <span key={st} className="rounded-lg bg-[#F7F7F7] px-2 py-1 dark:bg-[#131F24]">
@@ -224,7 +224,7 @@ export const CultureContentScreen: React.FC = () => {
                       </span>
                     ))}
                   </div>
-                  <p className="text-xs font-bold text-[#777777] dark:text-[#98AEB9]">{e.ar}</p>
+                  <p className="text-xs font-bold text-[#777777] dark:text-[#EEF4F8]">{e.ar}</p>
                 </div>
               ))}
             </div>
@@ -238,7 +238,7 @@ export const CultureContentScreen: React.FC = () => {
                 <div key={h.era} className="rounded-xl border-2 border-[#E5E5E5] p-3.5 dark:border-[#37464F]">
                   <p className="text-xs font-black text-[#CE82FF]">{h.era}</p>
                   <p className="text-sm font-black">{h.title}</p>
-                  <p className="mt-1 text-xs font-bold text-[#777777] dark:text-[#98AEB9]">{h.desc}</p>
+                  <p className="mt-1 text-xs font-bold text-[#777777] dark:text-[#EEF4F8]">{h.desc}</p>
                 </div>
               ))}
             </div>

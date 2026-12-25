@@ -155,10 +155,10 @@ export const NeuroScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'error
     <div className="space-y-6 pb-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-black text-[#3C3C3C] dark:text-[#F1F7FB]">
+          <h1 className="text-2xl font-black text-[#3C3C3C] dark:text-white">
             مختبر الأعصاب والإدراك والوظائف التنفيذية
           </h1>
-          <p className="text-sm font-bold text-[#777777] dark:text-[#98AEB9]">
+          <p className="text-sm font-bold text-[#777777] dark:text-[#EEF4F8]">
             الميزات #1–#12 و #61–#67: الحمل المعرفي، N-Back، التدفق، الوعي الصوتي، والتركيز
           </p>
         </div>
@@ -168,7 +168,7 @@ export const NeuroScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'error
           className={`btn-3d px-4 py-2 text-xs font-extrabold ${
             isFlowMode
               ? 'border-[#58A700] bg-[#58CC02] text-white'
-              : 'border-2 border-[#E5E5E5] border-b-[#CFCFCF] bg-white text-[#3C3C3C] dark:border-[#37464F] dark:bg-[#1A2B32] dark:text-[#F1F7FB]'
+              : 'border-2 border-[#E5E5E5] border-b-[#CFCFCF] bg-white text-[#3C3C3C] dark:border-[#37464F] dark:bg-[#1A2B32] dark:text-white'
           }`}
         >
           {isFlowMode ? 'أنت في حالة تدفق 🎯' : 'تفعيل وضع التدفق'}
@@ -178,7 +178,7 @@ export const NeuroScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'error
       {/* Live Cognitive Load + Metrics */}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Card padding="sm" className="space-y-1.5">
-          <p className="text-xs font-bold text-[#777777] dark:text-[#98AEB9]">الحمل المعرفي (#1)</p>
+          <p className="text-xs font-bold text-[#777777] dark:text-[#EEF4F8]">الحمل المعرفي (#1)</p>
           <p className={`tabular-nums text-2xl font-black ${cognitiveLoad > 80 ? 'text-[#FF4B4B]' : 'text-[#58CC02]'}`}>
             {cognitiveLoad}/100
           </p>
@@ -194,17 +194,17 @@ export const NeuroScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'error
           )}
         </Card>
         <Card padding="sm">
-          <p className="text-xs font-bold text-[#777777] dark:text-[#98AEB9]">أفضل N-Back (#2/#63)</p>
+          <p className="text-xs font-bold text-[#777777] dark:text-[#EEF4F8]">أفضل N-Back (#2/#63)</p>
           <p className="tabular-nums mt-1 text-2xl font-black text-[#1CB0F6]">{nBackBest}-Back</p>
         </Card>
         <Card padding="sm">
-          <p className="text-xs font-bold text-[#777777] dark:text-[#98AEB9]">أسرع رد فعل (#64)</p>
+          <p className="text-xs font-bold text-[#777777] dark:text-[#EEF4F8]">أسرع رد فعل (#64)</p>
           <p className="tabular-nums mt-1 text-2xl font-black text-[#FF9600]">
             {reactionBestMs ? `${reactionBestMs}ms` : '—'}
           </p>
         </Card>
         <Card padding="sm">
-          <p className="text-xs font-bold text-[#777777] dark:text-[#98AEB9]">جلسات التركيز / الصور الذهنية</p>
+          <p className="text-xs font-bold text-[#777777] dark:text-[#EEF4F8]">جلسات التركيز / الصور الذهنية</p>
           <p className="tabular-nums mt-1 text-2xl font-black text-[#CE82FF]">
             {focusSessions} / {mentalImagesCount}
           </p>
@@ -228,7 +228,7 @@ export const NeuroScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'error
               className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-extrabold cursor-pointer whitespace-nowrap ${
                 tab === t.id
                   ? 'bg-white text-[#1899D6] border border-[#E5E5E5] dark:bg-[#131F24] dark:border-[#37464F] dark:text-[#1CB0F6]'
-                  : 'text-[#777777] dark:text-[#98AEB9]'
+                  : 'text-[#777777] dark:text-[#EEF4F8]'
               }`}
             >
               <Icon className="h-4 w-4" />
@@ -255,17 +255,17 @@ export const NeuroScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'error
                   className={`btn-3d px-3 py-1.5 text-xs font-black ${
                     nLevel === lv
                       ? 'border-[#1899D6] bg-[#1CB0F6] text-white'
-                      : 'border-2 border-[#E5E5E5] border-b-[#CFCFCF] bg-white text-[#3C3C3C] dark:border-[#37464F] dark:bg-[#131F24] dark:text-[#F1F7FB]'
+                      : 'border-2 border-[#E5E5E5] border-b-[#CFCFCF] bg-white text-[#3C3C3C] dark:border-[#37464F] dark:bg-[#131F24] dark:text-white'
                   }`}
                 >
                   {lv}-Back
                 </button>
               ))}
             </div>
-            <div className="mx-auto flex h-32 w-32 items-center justify-center rounded-3xl border-4 border-[#1CB0F6] bg-[#DDF4FF] text-5xl font-black text-[#1899D6] dark:bg-[#131F24]">
+            <div className="mx-auto flex h-32 w-32 items-center justify-center rounded-3xl border-4 border-[#1CB0F6] bg-[#DDF4FF] text-5xl font-black text-[#1899D6] dark:bg-[#131F24] dark:text-[#7AD7FF]">
               {seq[seq.length - 1] || '?'}
             </div>
-            <p className="text-xs font-bold text-[#777777] dark:text-[#98AEB9]">
+            <p className="text-xs font-bold text-[#777777] dark:text-[#EEF4F8]">
               اضغط "مطابق!" عندما يظهر نفس الحرف قبل {nLevel} خطوات · إصابات: {nScore.hits} · أخطاء: {nScore.misses}
             </p>
             <div className="flex justify-center gap-3">
@@ -310,7 +310,7 @@ export const NeuroScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'error
             <Card className="flex items-center justify-between gap-3">
               <div>
                 <h3 className="font-black">تبديل المهام EN ↔ AR (#9)</h3>
-                <p className="text-xs font-bold text-[#777777] dark:text-[#98AEB9]">
+                <p className="text-xs font-bold text-[#777777] dark:text-[#EEF4F8]">
                   الوضع الحالي: <strong>{switchMode === 'EN' ? 'فكّر بالإنجليزية' : 'فكّر بالعربية'}</strong> ({switchTimer}ث)
                 </p>
               </div>
@@ -326,12 +326,12 @@ export const NeuroScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'error
                 <h3 className="font-black">الاسترجاع النشط والتصور العقلي (#7 / #11)</h3>
                 <Eye className="h-5 w-5 text-[#CE82FF]" />
               </div>
-              <p className="font-en text-xl font-black text-[#1899D6]">Serendipity</p>
-              <p className="text-xs font-bold text-[#777777] dark:text-[#98AEB9]">
+              <p className="font-en text-xl font-black text-[#1899D6] dark:text-[#7AD7FF]">Serendipity</p>
+              <p className="text-xs font-bold text-[#777777] dark:text-[#EEF4F8]">
                 تخيّل صورة ذهنية لكلمة "صدفة سعيدة" قبل كشف المعنى!
               </p>
               {recallRevealed && (
-                <p className="rounded-xl bg-[#D7FFB8] p-2.5 text-sm font-black text-[#3B7600]">
+                <p className="rounded-xl bg-[#D7FFB8] p-2.5 text-sm font-black text-[#3B7600] dark:bg-[#193312] dark:text-[#9CFF57]">
                   صدفة جميلة ومفرحة غير متوقعة — (سيرينديبيتي)
                 </p>
               )}
@@ -365,7 +365,7 @@ export const NeuroScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'error
             <div className="grid grid-cols-2 gap-2.5 text-xs font-bold">
               <div className="rounded-xl bg-[#F7F7F7] p-3 dark:bg-[#131F24]">
                 <p className="font-en text-sm font-black">{disc.a.word}</p>
-                <p className="text-[#58A700]">{disc.a.meaningAr}</p>
+                <p className="text-[#58A700] dark:text-[#9CFF57]">{disc.a.meaningAr}</p>
                 <p className="font-en mt-1 opacity-80">{disc.a.example}</p>
               </div>
               <div className="rounded-xl bg-[#F7F7F7] p-3 dark:bg-[#131F24]">
@@ -429,7 +429,7 @@ export const NeuroScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'error
                     </button>
                   </div>
                   <p className="font-en mt-1 text-xs font-extrabold">{ph.words.join(' · ')}</p>
-                  <p className="mt-1 text-xs font-bold text-[#777777] dark:text-[#98AEB9]">{ph.tipAr}</p>
+                  <p className="mt-1 text-xs font-bold text-[#777777] dark:text-[#EEF4F8]">{ph.tipAr}</p>
                 </div>
               ))}
             </div>
@@ -454,14 +454,14 @@ export const NeuroScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'error
                   className={`btn-3d px-3 py-1.5 text-xs font-black ${
                     pomoMins === m
                       ? 'border-[#58A700] bg-[#58CC02] text-white'
-                      : 'border-2 border-[#E5E5E5] border-b-[#CFCFCF] bg-white text-[#3C3C3C] dark:border-[#37464F] dark:bg-[#131F24] dark:text-[#F1F7FB]'
+                      : 'border-2 border-[#E5E5E5] border-b-[#CFCFCF] bg-white text-[#3C3C3C] dark:border-[#37464F] dark:bg-[#131F24] dark:text-white'
                   }`}
                 >
                   {m} دقيقة
                 </button>
               ))}
             </div>
-            <p className="font-en tabular-nums text-5xl font-black text-[#3C3C3C] dark:text-[#F1F7FB]">
+            <p className="font-en tabular-nums text-5xl font-black text-[#3C3C3C] dark:text-white">
               {String(Math.floor(pomoSecs / 60)).padStart(2, '0')}:{String(pomoSecs % 60).padStart(2, '0')}
             </p>
             <div className="flex justify-center gap-3">
@@ -487,7 +487,7 @@ export const NeuroScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'error
               <Target className="h-5 w-5 text-[#58CC02]" />
               <h2 className="text-lg font-black">منحنى التلقائية والطلاقة الحقيقية (#10)</h2>
             </div>
-            <p className="text-xs font-bold text-[#777777] dark:text-[#98AEB9]">
+            <p className="text-xs font-bold text-[#777777] dark:text-[#EEF4F8]">
               المعادلة: (الدقة × السرعة) ÷ 100 — يقيس مدى تحول المعرفة إلى طلاقة تلقائية.
             </p>
             <div className="h-52 w-full" dir="ltr">
@@ -509,7 +509,7 @@ export const NeuroScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'error
         <div className="grid gap-5 lg:grid-cols-2">
           <Card className="space-y-4">
             <h2 className="text-lg font-black">ألغاز وحل مشكلات بالإنجليزية (#66)</h2>
-            <p className="text-xs font-bold text-[#777777] dark:text-[#98AEB9]">تم حل: {puzzlesSolved} لغز</p>
+            <p className="text-xs font-bold text-[#777777] dark:text-[#EEF4F8]">تم حل: {puzzlesSolved} لغز</p>
             <p className="font-en rounded-2xl bg-[#F7F7F7] p-4 text-lg font-extrabold dark:bg-[#131F24]">{puzzle.q}</p>
             <div className="flex flex-wrap gap-2">
               {puzzle.options.map((opt) => (
@@ -548,7 +548,7 @@ export const NeuroScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'error
               <div key={f.name} className="space-y-1 rounded-xl border-2 border-[#E5E5E5] p-3 dark:border-[#37464F]">
                 <p className="font-black text-[#FF9600]">{f.name}</p>
                 <p className="font-en text-xs font-bold">"{f.exampleEn}"</p>
-                <p className="text-xs font-bold text-[#777777] dark:text-[#98AEB9]">{f.fixAr}</p>
+                <p className="text-xs font-bold text-[#777777] dark:text-[#EEF4F8]">{f.fixAr}</p>
               </div>
             ))}
             <div className="rounded-xl bg-[#DDF4FF] p-3 text-xs font-bold text-[#0E6D9C] dark:bg-[#131F24] dark:text-[#7FD4FF]">

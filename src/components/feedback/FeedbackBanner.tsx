@@ -74,12 +74,12 @@ export const FeedbackBanner: React.FC<FeedbackBannerProps> = ({
                   <div className="flex items-center gap-2 text-lg font-black">
                     {status === 'correct' ? (
                       <>
-                        <CheckCircle2 className="h-6 w-6 text-[#58A700]" />
+                        <CheckCircle2 className="h-6 w-6 text-[#58A700] dark:text-[#9CFF57]" />
                         <span>إجابة رائعة! 🎉</span>
                       </>
                     ) : (
                       <>
-                        <XCircle className="h-6 w-6 text-[#D33131]" />
+                        <XCircle className="h-6 w-6 text-[#D33131] dark:text-[#FF9E9E]" />
                         <span>إجابة غير دقيقة</span>
                       </>
                     )}
@@ -87,7 +87,7 @@ export const FeedbackBanner: React.FC<FeedbackBannerProps> = ({
                   {status === 'wrong' && exercise.correctAnswer !== 'matched' && (
                     <p className="mt-1 text-sm font-bold text-[#A81E1E] dark:text-[#FFB3B3]">
                       الإجابة الصحيحة:{' '}
-                      <span className="font-en rounded-lg bg-white/70 px-2 py-0.5 font-extrabold text-[#3C3C3C] dark:bg-[#131F24] dark:text-[#F1F7FB]">
+                      <span className="font-en rounded-lg bg-white/70 px-2 py-0.5 font-extrabold text-[#3C3C3C] dark:bg-[#131F24] dark:text-white">
                         {exercise.correctAnswer}
                       </span>
                     </p>
@@ -121,14 +121,14 @@ export const FeedbackBanner: React.FC<FeedbackBannerProps> = ({
             </div>
           )}
           {loadingExplain ? (
-            <div className="flex flex-col items-center gap-3 py-8 text-[#777777] dark:text-[#98AEB9]">
+            <div className="flex flex-col items-center gap-3 py-8 text-[#777777] dark:text-[#EEF4F8]">
               <Loader2 className="h-8 w-8 animate-spin text-[#1CB0F6]" />
               <p className="text-sm font-bold">جاري إعداد شرح مبسّط لك...</p>
             </div>
           ) : explainError ? (
             <div className="space-y-2 rounded-2xl border-2 border-[#FFC800] bg-[#FFF8D6] p-4 text-sm font-bold text-[#7A5B00] dark:bg-[#3A3012] dark:text-[#FFD966]">
               <p>{explainError}</p>
-              {exercise.grammarTip && <p className="text-[#3C3C3C] dark:text-[#F1F7FB]">القاعدة المختصرة: {exercise.grammarTip}</p>}
+              {exercise.grammarTip && <p className="text-[#3C3C3C] dark:text-white">القاعدة المختصرة: {exercise.grammarTip}</p>}
             </div>
           ) : (
             <div className="whitespace-pre-line text-sm leading-8 font-medium text-[#3C3C3C] dark:text-[#E5EFF4]">

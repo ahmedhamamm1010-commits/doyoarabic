@@ -195,10 +195,10 @@ export const ImmersiveScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'e
   return (
     <div className="space-y-6 pb-8">
       <div>
-        <h1 className="text-2xl font-black text-[#3C3C3C] dark:text-[#F1F7FB]">
+        <h1 className="text-2xl font-black text-[#3C3C3C] dark:text-white">
           الواقع المعزز، الفضاء ثلاثي الأبعاد، والصحة الحيوية
         </h1>
-        <p className="text-sm font-bold text-[#777777] dark:text-[#98AEB9]">
+        <p className="text-sm font-bold text-[#777777] dark:text-[#EEF4F8]">
           الميزات #25–#40: AR Vision، غرف VR 360°، صوت مكاني، 3D Word Space، HRV، تنفس 4-7-8، وترطيب
         </p>
       </div>
@@ -216,7 +216,7 @@ export const ImmersiveScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'e
               type="button"
               onClick={() => setTab(t.id as typeof tab)}
               className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-extrabold cursor-pointer ${
-                tab === t.id ? 'bg-white text-[#1899D6] border border-[#E5E5E5] dark:bg-[#131F24] dark:border-[#37464F]' : 'text-[#777777] dark:text-[#98AEB9]'
+                tab === t.id ? 'bg-white text-[#1899D6] border border-[#E5E5E5] dark:bg-[#131F24] dark:border-[#37464F]' : 'text-[#777777] dark:text-[#EEF4F8]'
               }`}
             >
               <Icon className="h-4 w-4" />
@@ -238,7 +238,7 @@ export const ImmersiveScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'e
               </div>
             )}
           </div>
-          {camMsg && <p className="rounded-xl bg-[#FFF5CC] p-3 text-xs font-bold text-[#7A5000]">{camMsg}</p>}
+          {camMsg && <p className="rounded-xl bg-[#FFF5CC] p-3 text-xs font-bold text-[#7A5000] dark:bg-[#3B3010] dark:text-[#FFE082]">{camMsg}</p>}
           <div className="flex flex-wrap gap-2.5">
             <Button3D variant={camActive ? 'danger' : 'primary'} onClick={camActive ? stopCam : startCam}>
               {camActive ? 'إيقاف الكاميرا' : 'تشغيل الكاميرا'}
@@ -249,7 +249,7 @@ export const ImmersiveScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'e
             <Button3D variant="gold" disabled={!camActive || scanBusy} onClick={() => scanFrame('treasure')}>
               لغز كنز AR
             </Button3D>
-            <label className="btn-3d inline-flex cursor-pointer items-center border-2 border-[#E5E5E5] border-b-[#CFCFCF] bg-white px-4 py-2 text-sm font-extrabold text-[#3C3C3C] dark:border-[#37464F] dark:bg-[#131F24] dark:text-[#F1F7FB]">
+            <label className="btn-3d inline-flex cursor-pointer items-center border-2 border-[#E5E5E5] border-b-[#CFCFCF] bg-white px-4 py-2 text-sm font-extrabold text-[#3C3C3C] dark:border-[#37464F] dark:bg-[#131F24] dark:text-white">
               رفع صورة من الجهاز
               <input type="file" accept="image/*" className="hidden" onChange={handleUploadImage} />
             </label>
@@ -268,7 +268,7 @@ export const ImmersiveScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'e
               </div>
               <p className="text-base font-black">{arResult.meaningAr} · {arResult.transliteration}</p>
               <p className="font-en text-sm font-bold">{arResult.exampleEn}</p>
-              <p className="text-xs font-bold text-[#777777] dark:text-[#B8CCD6]">{arResult.culturalNoteAr}</p>
+              <p className="text-xs font-bold text-[#777777] dark:text-[#EEF4F8]">{arResult.culturalNoteAr}</p>
             </div>
           )}
         </Card>
@@ -287,7 +287,7 @@ export const ImmersiveScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'e
                     type="button"
                     onClick={() => setSceneId(s.id)}
                     className={`btn-3d px-3 py-1.5 text-xs font-extrabold ${
-                      sceneId === s.id ? 'border-[#1899D6] bg-[#1CB0F6] text-white' : 'border-2 border-[#E5E5E5] border-b-[#CFCFCF] bg-white text-[#3C3C3C] dark:border-[#37464F] dark:bg-[#131F24] dark:text-[#F1F7FB]'
+                      sceneId === s.id ? 'border-[#1899D6] bg-[#1CB0F6] text-white' : 'border-2 border-[#E5E5E5] border-b-[#CFCFCF] bg-white text-[#3C3C3C] dark:border-[#37464F] dark:bg-[#131F24] dark:text-white'
                     }`}
                   >
                     {s.name}
@@ -321,7 +321,7 @@ export const ImmersiveScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'e
                 <Headphones className="h-5 w-5 text-[#CE82FF]" />
                 <h2 className="text-lg font-black">الصوت المكاني (PannerNode #28)</h2>
               </div>
-              <p className="text-xs font-bold text-[#777777] dark:text-[#98AEB9]">
+              <p className="text-xs font-bold text-[#777777] dark:text-[#EEF4F8]">
                 ارتدِ سماعات الأذن لسماع الاتجاهات يمينًا ويسارًا وأمامك في الفضاء الصوتي!
               </p>
               <div className="grid grid-cols-3 gap-2">
@@ -389,7 +389,7 @@ export const ImmersiveScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'e
                 {breathing ? 'تَنَفّس' : 'جاهز'}
               </div>
             </div>
-            <p className="text-xs font-bold text-[#777777] dark:text-[#98AEB9]">
+            <p className="text-xs font-bold text-[#777777] dark:text-[#EEF4F8]">
               شهيق 4ث · كتم 7ث · زفير 8ث · الجلسات المنجزة: {breathingSessions}
             </p>
             <Button3D
@@ -416,7 +416,7 @@ export const ImmersiveScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'e
                   <Droplets className="h-5 w-5 text-[#1CB0F6]" />
                   تذكير الترطيب اليومي (#38)
                 </span>
-                <span className="tabular-nums font-black text-[#1899D6]">{waterGlasses}/8 أكواب</span>
+                <span className="tabular-nums font-black text-[#1899D6] dark:text-[#7AD7FF]">{waterGlasses}/8 أكواب</span>
               </div>
               <ProgressBar value={waterGlasses} max={8} gradient={false} color="#1CB0F6" height={12} />
               <Button3D variant="accent" size="sm" onClick={() => { addWaterGlass(); onToast('صحة وعافية! 💧', 'success'); }}>
@@ -431,7 +431,7 @@ export const ImmersiveScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'e
                 <Button3D variant="secondary" size="sm" onClick={connectBluetooth}>
                   اتصال Web Bluetooth
                 </Button3D>
-                <span className="text-xs font-bold text-[#777777] dark:text-[#98AEB9]">
+                <span className="text-xs font-bold text-[#777777] dark:text-[#EEF4F8]">
                   HRV: {hrvValue ?? 'غير متصل'} · خطواتك: {stepsToday} مقابل {xp} XP
                 </span>
               </div>
@@ -466,7 +466,7 @@ export const ImmersiveScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'e
                     type="button"
                     onClick={() => setSleepQuality(q)}
                     className={`btn-3d flex-1 py-1.5 text-xs font-black ${
-                      sleepQuality === q ? 'border-[#A55EDB] bg-[#CE82FF] text-white' : 'border-2 border-[#E5E5E5] bg-white text-[#3C3C3C] dark:border-[#37464F] dark:bg-[#131F24] dark:text-[#F1F7FB]'
+                      sleepQuality === q ? 'border-[#A55EDB] bg-[#CE82FF] text-white' : 'border-2 border-[#E5E5E5] bg-white text-[#3C3C3C] dark:border-[#37464F] dark:bg-[#131F24] dark:text-white'
                     }`}
                   >
                     {q}

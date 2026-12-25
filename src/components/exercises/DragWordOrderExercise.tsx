@@ -41,12 +41,12 @@ const SortableWordChip: React.FC<SortableWordChipProps> = ({ id, word, disabled 
       {...attributes}
       {...listeners}
       className={[
-        'font-en btn-3d inline-flex items-center gap-1.5 border-2 border-[#E5E5E5] border-b-[#CFCFCF] bg-white px-4 py-2.5 text-base font-extrabold text-[#3C3C3C] touch-none dark:border-[#37464F] dark:border-b-[#24323A] dark:bg-[#1A2B32] dark:text-[#F1F7FB]',
+        'font-en btn-3d inline-flex items-center gap-1.5 border-2 border-[#E5E5E5] border-b-[#CFCFCF] bg-white px-4 py-2.5 text-base font-extrabold text-[#3C3C3C] touch-none dark:border-[#37464F] dark:border-b-[#24323A] dark:bg-[#1A2B32] dark:text-white',
         isDragging ? 'border-[#1CB0F6] bg-[#DDF4FF] scale-105 dark:bg-[#12384D] dark:text-[#7AD7FF]' : 'hover:bg-[#F7F7F7] dark:hover:bg-[#223841]',
         disabled ? 'opacity-70 cursor-default' : 'cursor-grab active:cursor-grabbing',
       ].join(' ')}
     >
-      <GripVertical className="h-4 w-4 text-[#AFAFAF]" />
+      <GripVertical className="h-4 w-4 text-[#AFAFAF] dark:text-[#E5EFF4]" />
       {word}
     </button>
   );
@@ -87,7 +87,7 @@ export const DragWordOrderExercise: React.FC<DragWordOrderProps> = ({
 
   return (
     <div className="space-y-4">
-      <p className="text-sm font-bold text-[#777777] dark:text-[#98AEB9]">اسحب البطاقات لترتيب الجملة الإنجليزية بالترتيب الصحيح:</p>
+      <p className="text-sm font-bold text-[#777777] dark:text-[#EEF4F8]">اسحب البطاقات لترتيب الجملة الإنجليزية بالترتيب الصحيح:</p>
       <div className="min-h-[96px] rounded-2xl border-2 border-dashed border-[#CFCFCF] bg-[#F7F7F7] p-4 dark:border-[#37464F] dark:bg-[#131F24]">
         <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
           <SortableContext items={items.map((i) => i.id)} strategy={horizontalListSortingStrategy}>

@@ -260,6 +260,69 @@ export async function visionScanApi(
   return d;
 }
 
+export async function fetchEndlessStageApi(payload: {
+  stage: number;
+  cefr: string;
+  themeAr: string;
+  track: string;
+  weakTopics: string[];
+  count: number;
+  isBoss: boolean;
+  challengeMode: string;
+}): Promise<{ titleAr: string; subtitleAr?: string; exercises: Exercise[] }> {
+  const r = await fetch('/api/gemini/endless-stage', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  const d = await r.json();
+  if (!r.ok) throw new Error(d.message || 'تعذر توليد المرحلة الذكية.');
+  const allowedTypes = new Set([
+    'translate_mcq',
+    'translate_free',
+    'word_bank',
+    'listen_type',
+    'speak',
+    'fill_blank',
+    'word_order',
+  ]);
+  const raw = Array.isArray(d.exercises) ? d.exercises : [];
+  const exercises: Exercise[] = raw
+    .filter((item: Partial<Exercise>) => item && item.promptAr && item.correctAnswer)
+    .map((item: Partial<Exercise>, idx: number) => {
+      const safeType = allowedTypes.has(String(item.type)) ? (item.type as Exercise['type']) : 'translate_mcq';
+      const correct = String(item.correctAnswer || '').trim();
+      let opts = Array.isArray(item.options) ? item.options.map((o) => String(o).trim()).filter(Boolean) : [];
+      if ((safeType === 'translate_mcq' || safeType === 'fill_blank') && !opts.includes(correct)) {
+        opts = [correct, ...opts].slice(0, 4);
+      }
+      if ((safeType === 'word_bank' || safeType === 'word_order') && opts.length === 0) {
+        opts = correct.split(/\s+/);
+      }
+      return {
+        id: `endless-ai-s${payload.stage}-${Date.now()}-${idx}`,
+        unitId: `endless-${payload.stage}`,
+        type: safeType,
+        promptAr: String(item.promptAr),
+        englishSentence: item.englishSentence ? String(item.englishSentence) : safeType === 'listen_type' || safeType === 'speak' ? correct : undefined,
+        options: opts.length ? opts : undefined,
+        correctAnswer: correct,
+        transliteration: item.transliteration ? String(item.transliteration) : undefined,
+        grammarTip: item.grammarTip ? String(item.grammarTip) : undefined,
+        arabicAnalogy: item.arabicAnalogy ? String(item.arabicAnalogy) : undefined,
+        topic: item.topic ? String(item.topic) : payload.themeAr,
+        difficulty: payload.isBoss || payload.stage >= 25 ? 3 : payload.stage >= 8 ? 2 : 1,
+        dialectUs: item.dialectUs ? String(item.dialectUs) : undefined,
+        dialectUk: item.dialectUk ? String(item.dialectUk) : undefined,
+      };
+    });
+  return {
+    titleAr: String(d.titleAr || `المرحلة ${payload.stage}: ${payload.themeAr}`),
+    subtitleAr: d.subtitleAr ? String(d.subtitleAr) : undefined,
+    exercises,
+  };
+}
+
 export function stopAllSpeech() {
   if (currentAudio) {
     currentAudio.pause();

@@ -81,7 +81,7 @@ export const ExerciseRenderer: React.FC<ExerciseRendererProps> = ({
       <div className="space-y-6">
         {exercise.englishSentence && (
           <div className="card-duo flex items-center justify-between gap-3 bg-[#F7F7F7] p-4 dark:bg-[#1F3139]">
-            <p className="font-en text-xl font-extrabold text-[#3C3C3C] sm:text-2xl dark:text-[#F1F7FB]">
+            <p className="font-en text-xl font-extrabold text-[#3C3C3C] sm:text-2xl dark:text-white">
               {exercise.englishSentence}
             </p>
             <button
@@ -110,13 +110,13 @@ export const ExerciseRenderer: React.FC<ExerciseRendererProps> = ({
                   'btn-3d flex min-h-[58px] items-center justify-between gap-3 border-2 px-4 py-3 text-right font-bold transition-colors',
                   active
                     ? 'border-[#1CB0F6] border-b-[#1899D6] bg-[#DDF4FF] text-[#1899D6] dark:bg-[#12384D] dark:text-[#7AD7FF]'
-                    : 'border-[#E5E5E5] border-b-[#CFCFCF] bg-white text-[#3C3C3C] hover:bg-[#F7F7F7] dark:border-[#37464F] dark:border-b-[#24323A] dark:bg-[#1A2B32] dark:text-[#F1F7FB] dark:hover:bg-[#223841]',
+                    : 'border-[#E5E5E5] border-b-[#CFCFCF] bg-white text-[#3C3C3C] hover:bg-[#F7F7F7] dark:border-[#37464F] dark:border-b-[#24323A] dark:bg-[#1A2B32] dark:text-white dark:hover:bg-[#223841]',
                 ].join(' ')}
               >
                 <span className={/^[A-Za-z0-9\s.,'’?!-]+$/.test(opt) ? 'font-en flex-1 text-left text-base font-extrabold' : 'flex-1 text-base'}>
                   {opt}
                 </span>
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border-2 border-[#E5E5E5] text-xs font-extrabold text-[#AFAFAF] tabular-nums dark:border-[#37464F] dark:text-[#98AEB9]">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border-2 border-[#E5E5E5] text-xs font-extrabold text-[#AFAFAF] tabular-nums dark:border-[#37464F] dark:text-[#EEF4F8]">
                   {idx + 1}
                 </span>
               </button>
@@ -124,7 +124,7 @@ export const ExerciseRenderer: React.FC<ExerciseRendererProps> = ({
           })}
         </div>
         {showTranslit && exercise.transliteration && (
-          <p className="text-sm font-bold text-[#1899D6]">تلميح النطق: {exercise.transliteration}</p>
+          <p className="text-sm font-bold text-[#1899D6] dark:text-[#7AD7FF]">تلميح النطق: {exercise.transliteration}</p>
         )}
       </div>
     );
@@ -135,7 +135,7 @@ export const ExerciseRenderer: React.FC<ExerciseRendererProps> = ({
     return (
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <span className="text-sm font-bold text-[#777777] dark:text-[#98AEB9]">اكتب الترجمة بالإنجليزية</span>
+          <span className="text-sm font-bold text-[#777777] dark:text-[#EEF4F8]">اكتب الترجمة بالإنجليزية</span>
           <button
             type="button"
             onClick={() => setShowKbHelper((v) => !v)}
@@ -152,7 +152,7 @@ export const ExerciseRenderer: React.FC<ExerciseRendererProps> = ({
           value={userValue}
           onChange={(e) => onChange(e.target.value)}
           placeholder="Type your English translation here..."
-          className="font-en w-full resize-none rounded-2xl border-2 border-[#E5E5E5] border-b-4 bg-[#F7F7F7] p-4 text-lg font-bold text-[#3C3C3C] placeholder:text-[#AFAFAF] focus:border-[#1CB0F6] focus:bg-white focus:outline-none dark:border-[#37464F] dark:bg-[#131F24] dark:text-[#F1F7FB] dark:placeholder:text-[#667D89] dark:focus:bg-[#1A2B32]"
+          className="font-en w-full resize-none rounded-2xl border-2 border-[#E5E5E5] border-b-4 bg-[#F7F7F7] p-4 text-lg font-bold text-[#3C3C3C] placeholder:text-[#AFAFAF] focus:border-[#1CB0F6] focus:bg-white focus:outline-none dark:border-[#37464F] dark:bg-[#131F24] dark:text-white dark:placeholder:text-[#CBD9E2] dark:focus:bg-[#1A2B32]"
         />
         {showKbHelper && (
           <div className="flex flex-wrap gap-2" dir="ltr">
@@ -162,7 +162,7 @@ export const ExerciseRenderer: React.FC<ExerciseRendererProps> = ({
                 type="button"
                 disabled={disabled}
                 onClick={() => onChange(userValue + token)}
-                className="btn-3d border-2 border-[#E5E5E5] border-b-[#CFCFCF] bg-white px-3 py-1.5 text-sm font-bold text-[#3C3C3C] dark:border-[#37464F] dark:border-b-[#24323A] dark:bg-[#1A2B32] dark:text-[#F1F7FB]"
+                className="btn-3d border-2 border-[#E5E5E5] border-b-[#CFCFCF] bg-white px-3 py-1.5 text-sm font-bold text-[#3C3C3C] dark:border-[#37464F] dark:border-b-[#24323A] dark:bg-[#1A2B32] dark:text-white"
               >
                 {token}
               </button>
@@ -170,7 +170,7 @@ export const ExerciseRenderer: React.FC<ExerciseRendererProps> = ({
           </div>
         )}
         {showTranslit && exercise.transliteration && (
-          <p className="text-sm font-bold text-[#1899D6]">تلميح النطق: {exercise.transliteration}</p>
+          <p className="text-sm font-bold text-[#1899D6] dark:text-[#7AD7FF]">تلميح النطق: {exercise.transliteration}</p>
         )}
       </div>
     );
@@ -197,7 +197,7 @@ export const ExerciseRenderer: React.FC<ExerciseRendererProps> = ({
           className="flex min-h-[88px] flex-wrap items-center gap-2 rounded-2xl border-2 border-dashed border-[#CFCFCF] bg-[#F7F7F7] p-4 dark:border-[#37464F] dark:bg-[#131F24]"
         >
           {chosenWords.length === 0 ? (
-            <span className="w-full text-center text-sm font-bold text-[#AFAFAF] dark:text-[#667D89]">اضغط على الكلمات بالأسفل لتكوين الجملة</span>
+            <span className="w-full text-center text-sm font-bold text-[#AFAFAF] dark:text-[#DCE8EF]">اضغط على الكلمات بالأسفل لتكوين الجملة</span>
           ) : (
             selectedBankIndices.map((idx) => (
               <button
@@ -226,7 +226,7 @@ export const ExerciseRenderer: React.FC<ExerciseRendererProps> = ({
                   'font-en btn-3d border-2 px-4 py-2.5 text-base font-extrabold',
                   used
                     ? 'border-[#E5E5E5] border-b-[#E5E5E5] bg-[#E5E5E5] text-transparent pointer-events-none dark:border-[#24323A] dark:border-b-[#24323A] dark:bg-[#24323A]'
-                    : 'border-[#E5E5E5] border-b-[#CFCFCF] bg-white text-[#3C3C3C] hover:bg-[#F7F7F7] dark:border-[#37464F] dark:border-b-[#24323A] dark:bg-[#1A2B32] dark:text-[#F1F7FB] dark:hover:bg-[#223841]',
+                    : 'border-[#E5E5E5] border-b-[#CFCFCF] bg-white text-[#3C3C3C] hover:bg-[#F7F7F7] dark:border-[#37464F] dark:border-b-[#24323A] dark:bg-[#1A2B32] dark:text-white dark:hover:bg-[#223841]',
                 ].join(' ')}
               >
                 {word}
@@ -235,7 +235,7 @@ export const ExerciseRenderer: React.FC<ExerciseRendererProps> = ({
           })}
         </div>
         {showTranslit && exercise.transliteration && (
-          <p className="text-center text-sm font-bold text-[#1899D6]">النطق: {exercise.transliteration}</p>
+          <p className="text-center text-sm font-bold text-[#1899D6] dark:text-[#7AD7FF]">النطق: {exercise.transliteration}</p>
         )}
       </div>
     );
@@ -266,7 +266,7 @@ export const ExerciseRenderer: React.FC<ExerciseRendererProps> = ({
           value={userValue}
           onChange={(e) => onChange(e.target.value)}
           placeholder="Type what you hear..."
-          className="font-en w-full resize-none rounded-2xl border-2 border-[#E5E5E5] border-b-4 bg-[#F7F7F7] p-4 text-lg font-bold text-[#3C3C3C] focus:border-[#1CB0F6] focus:bg-white focus:outline-none dark:border-[#37464F] dark:bg-[#131F24] dark:text-[#F1F7FB] dark:placeholder:text-[#667D89] dark:focus:bg-[#1A2B32]"
+          className="font-en w-full resize-none rounded-2xl border-2 border-[#E5E5E5] border-b-4 bg-[#F7F7F7] p-4 text-lg font-bold text-[#3C3C3C] focus:border-[#1CB0F6] focus:bg-white focus:outline-none dark:border-[#37464F] dark:bg-[#131F24] dark:text-white dark:placeholder:text-[#CBD9E2] dark:focus:bg-[#1A2B32]"
         />
       </div>
     );
@@ -290,7 +290,7 @@ export const ExerciseRenderer: React.FC<ExerciseRendererProps> = ({
     const pairs = exercise.pairs ?? [];
     return (
       <div className="space-y-3">
-        <p className="text-sm font-bold text-[#777777] dark:text-[#98AEB9]">اختر كلمة إنجليزية ثم مقابلها بالعربية ({matchedIds.length}/{pairs.length})</p>
+        <p className="text-sm font-bold text-[#777777] dark:text-[#EEF4F8]">اختر كلمة إنجليزية ثم مقابلها بالعربية ({matchedIds.length}/{pairs.length})</p>
         <div className="grid grid-cols-2 gap-3">
           <div className="space-y-2.5" dir="ltr">
             {pairs.map((p) => {
@@ -316,7 +316,7 @@ export const ExerciseRenderer: React.FC<ExerciseRendererProps> = ({
                         ? 'animate-shake border-[#D33131] bg-[#FFDFE0] text-[#A81E1E] dark:bg-[#3F1A1D] dark:text-[#FF9E9E]'
                         : isSelected
                           ? 'border-[#1CB0F6] border-b-[#1899D6] bg-[#DDF4FF] text-[#1899D6] dark:bg-[#12384D] dark:text-[#7AD7FF]'
-                          : 'border-[#E5E5E5] border-b-[#CFCFCF] bg-white text-[#3C3C3C] dark:border-[#37464F] dark:border-b-[#24323A] dark:bg-[#1A2B32] dark:text-[#F1F7FB]',
+                          : 'border-[#E5E5E5] border-b-[#CFCFCF] bg-white text-[#3C3C3C] dark:border-[#37464F] dark:border-b-[#24323A] dark:bg-[#1A2B32] dark:text-white',
                   ].join(' ')}
                 >
                   {isMatched && <CheckCircle2 className="h-4 w-4 shrink-0" />}
@@ -348,7 +348,7 @@ export const ExerciseRenderer: React.FC<ExerciseRendererProps> = ({
                         ? 'animate-shake border-[#D33131] bg-[#FFDFE0] text-[#A81E1E] dark:bg-[#3F1A1D] dark:text-[#FF9E9E]'
                         : isSelected
                           ? 'border-[#1CB0F6] border-b-[#1899D6] bg-[#DDF4FF] text-[#1899D6] dark:bg-[#12384D] dark:text-[#7AD7FF]'
-                          : 'border-[#E5E5E5] border-b-[#CFCFCF] bg-white text-[#3C3C3C] dark:border-[#37464F] dark:border-b-[#24323A] dark:bg-[#1A2B32] dark:text-[#F1F7FB]',
+                          : 'border-[#E5E5E5] border-b-[#CFCFCF] bg-white text-[#3C3C3C] dark:border-[#37464F] dark:border-b-[#24323A] dark:bg-[#1A2B32] dark:text-white',
                   ].join(' ')}
                 >
                   {isMatched && <CheckCircle2 className="h-4 w-4 shrink-0" />}

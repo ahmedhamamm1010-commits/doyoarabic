@@ -44,8 +44,8 @@ export const CommunityScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'e
   return (
     <div className="space-y-6 pb-8">
       <div>
-        <h1 className="text-2xl font-black text-[#3C3C3C] dark:text-[#F1F7FB]">المجتمع بدون حسابات والتكاملات</h1>
-        <p className="text-sm font-bold text-[#777777] dark:text-[#98AEB9]">شارك كود غرفتك أو رمز QR للتنافس مع عائلتك وأصدقائك بخصوصية كاملة</p>
+        <h1 className="text-2xl font-black text-[#3C3C3C] dark:text-white">المجتمع بدون حسابات والتكاملات</h1>
+        <p className="text-sm font-bold text-[#777777] dark:text-[#EEF4F8]">شارك كود غرفتك أو رمز QR للتنافس مع عائلتك وأصدقائك بخصوصية كاملة</p>
       </div>
 
       <div className="grid gap-5 lg:grid-cols-2">
@@ -55,16 +55,16 @@ export const CommunityScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'e
             <QRCodeSVG value={`duo-arabi-room:${roomCode}:${xp}`} size={120} />
           </div>
           <div className="flex-1 space-y-2">
-            <h2 className="text-lg font-black text-[#3C3C3C] dark:text-[#F1F7FB]">كود غرفتك الخاص</h2>
+            <h2 className="text-lg font-black text-[#3C3C3C] dark:text-white">كود غرفتك الخاص</h2>
             <div className="flex items-center justify-center gap-2 sm:justify-start">
               <span className="font-en rounded-xl border-2 border-[#1CB0F6] bg-[#DDF4FF] px-4 py-1.5 text-xl font-black text-[#1899D6] dark:bg-[#12384D] dark:text-[#7AD7FF]">
                 {roomCode}
               </span>
               <Button3D variant="secondary" size="sm" onClick={handleCopy}>
-                {copied ? <Check className="h-4 w-4 text-[#58A700]" /> : <Copy className="h-4 w-4" />}
+                {copied ? <Check className="h-4 w-4 text-[#58A700] dark:text-[#9CFF57]" /> : <Copy className="h-4 w-4" />}
               </Button3D>
             </div>
-            <p className="text-xs font-bold text-[#777777] dark:text-[#98AEB9]">
+            <p className="text-xs font-bold text-[#777777] dark:text-[#EEF4F8]">
               يمكن لولي الأمر أو شريك الدراسة مسح الرمز لمتابعة التحديات دون تسجيل.
             </p>
           </div>
@@ -74,7 +74,7 @@ export const CommunityScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'e
         <Card className="space-y-3">
           <div className="flex items-center gap-2">
             <Users className="h-5 w-5 text-[#1CB0F6]" />
-            <h2 className="text-lg font-black text-[#3C3C3C] dark:text-[#F1F7FB]">أضف شريك دراسة أو أخًا</h2>
+            <h2 className="text-lg font-black text-[#3C3C3C] dark:text-white">أضف شريك دراسة أو أخًا</h2>
           </div>
           <div className="grid gap-2 sm:grid-cols-2">
             <input
@@ -82,7 +82,7 @@ export const CommunityScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'e
               value={friendName}
               onChange={(e) => setFriendName(e.target.value)}
               placeholder="الاسم"
-              className="rounded-xl border-2 border-[#E5E5E5] bg-[#F7F7F7] px-3 py-2 text-sm font-bold text-[#3C3C3C] dark:border-[#37464F] dark:bg-[#131F24] dark:text-[#F1F7FB] dark:placeholder:text-[#667D89]"
+              className="rounded-xl border-2 border-[#E5E5E5] bg-[#F7F7F7] px-3 py-2 text-sm font-bold text-[#3C3C3C] dark:border-[#37464F] dark:bg-[#131F24] dark:text-white dark:placeholder:text-[#CBD9E2]"
             />
             <input
               type="text"
@@ -90,7 +90,7 @@ export const CommunityScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'e
               value={friendCode}
               onChange={(e) => setFriendCode(e.target.value)}
               placeholder="DUO-XXXX"
-              className="font-en rounded-xl border-2 border-[#E5E5E5] bg-[#F7F7F7] px-3 py-2 text-sm font-bold uppercase text-[#3C3C3C] dark:border-[#37464F] dark:bg-[#131F24] dark:text-[#F1F7FB] dark:placeholder:text-[#667D89]"
+              className="font-en rounded-xl border-2 border-[#E5E5E5] bg-[#F7F7F7] px-3 py-2 text-sm font-bold uppercase text-[#3C3C3C] dark:border-[#37464F] dark:bg-[#131F24] dark:text-white dark:placeholder:text-[#CBD9E2]"
             />
           </div>
           <Button3D
@@ -114,7 +114,7 @@ export const CommunityScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'e
       <Card className="space-y-3">
         <div className="flex items-center gap-2">
           <Trophy className="h-5 w-5 text-[#FFC800]" />
-          <h2 className="text-lg font-black text-[#3C3C3C] dark:text-[#F1F7FB]">لوحة الصدارة المحلية والعائلية</h2>
+          <h2 className="text-lg font-black text-[#3C3C3C] dark:text-white">لوحة الصدارة المحلية والعائلية</h2>
         </div>
         <div className="space-y-2">
           {board.map((row, idx) => (
@@ -127,10 +127,10 @@ export const CommunityScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'e
               }`}
             >
               <div className="flex items-center gap-3">
-                <span className="tabular-nums flex h-8 w-8 items-center justify-center rounded-full bg-[#F7F7F7] text-sm font-black text-[#3C3C3C] dark:bg-[#223841] dark:text-[#F1F7FB]">
+                <span className="tabular-nums flex h-8 w-8 items-center justify-center rounded-full bg-[#F7F7F7] text-sm font-black text-[#3C3C3C] dark:bg-[#223841] dark:text-white">
                   {idx + 1}
                 </span>
-                <span className="font-extrabold text-[#3C3C3C] dark:text-[#F1F7FB]">{row.name}</span>
+                <span className="font-extrabold text-[#3C3C3C] dark:text-white">{row.name}</span>
               </div>
               <div className="flex items-center gap-4 text-sm font-black tabular-nums">
                 <span className="text-[#FF9600]">{row.streak}🔥</span>
@@ -146,9 +146,9 @@ export const CommunityScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'e
         <Card className="space-y-3">
           <div className="flex items-center gap-2">
             <Flame className="h-5 w-5 text-[#FF9600]" />
-            <h3 className="font-black text-[#3C3C3C] dark:text-[#F1F7FB]">حماية وإصلاح السلسلة</h3>
+            <h3 className="font-black text-[#3C3C3C] dark:text-white">حماية وإصلاح السلسلة</h3>
           </div>
-          <p className="text-xs font-bold text-[#777777] dark:text-[#98AEB9]">
+          <p className="text-xs font-bold text-[#777777] dark:text-[#EEF4F8]">
             فاتك يوم؟ يمكنك إصلاح سلسلتك مجانًا لأن كل ميزات Super مفعّلة للجميع!
           </p>
           <Button3D
@@ -167,9 +167,9 @@ export const CommunityScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'e
         <Card className="space-y-3">
           <div className="flex items-center gap-2">
             <Download className="h-5 w-5 text-[#1CB0F6]" />
-            <h3 className="font-black text-[#3C3C3C] dark:text-[#F1F7FB]">تصدير Anki / Notion / Obsidian</h3>
+            <h3 className="font-black text-[#3C3C3C] dark:text-white">تصدير Anki / Notion / Obsidian</h3>
           </div>
-          <p className="text-xs font-bold text-[#777777] dark:text-[#98AEB9]">
+          <p className="text-xs font-bold text-[#777777] dark:text-[#EEF4F8]">
             حمّل بطاقات التكرار المتباعد ({srsCards.length} بطاقة) كملف CSV متوافق مع Anki وNotion.
           </p>
           <Button3D variant="accent" size="sm" onClick={exportAnkiCsv}>

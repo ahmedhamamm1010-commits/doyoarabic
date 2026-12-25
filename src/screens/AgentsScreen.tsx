@@ -82,10 +82,10 @@ export const AgentsScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'erro
     <div className="space-y-6 pb-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-black text-[#3C3C3C] dark:text-[#F1F7FB]">
+          <h1 className="text-2xl font-black text-[#3C3C3C] dark:text-white">
             وكلاء الذكاء الاصطناعي واستوديو الكتابة
           </h1>
-          <p className="text-sm font-bold text-[#777777] dark:text-[#98AEB9]">
+          <p className="text-sm font-bold text-[#777777] dark:text-[#EEF4F8]">
             الميزات #13–#24 (12 شخصية محاورة) و #51–#60 (10 استوديوهات كتابة مصححة)
           </p>
         </div>
@@ -94,7 +94,7 @@ export const AgentsScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'erro
             type="button"
             onClick={() => setSection('agents')}
             className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-extrabold cursor-pointer ${
-              section === 'agents' ? 'bg-white text-[#1899D6] border border-[#E5E5E5] dark:bg-[#131F24] dark:border-[#37464F]' : 'text-[#777777] dark:text-[#98AEB9]'
+              section === 'agents' ? 'bg-white text-[#1899D6] border border-[#E5E5E5] dark:bg-[#131F24] dark:border-[#37464F]' : 'text-[#777777] dark:text-[#EEF4F8]'
             }`}
           >
             <Bot className="h-4 w-4" />
@@ -104,7 +104,7 @@ export const AgentsScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'erro
             type="button"
             onClick={() => setSection('writing')}
             className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-extrabold cursor-pointer ${
-              section === 'writing' ? 'bg-white text-[#A55EDB] border border-[#E5E5E5] dark:bg-[#131F24] dark:border-[#37464F]' : 'text-[#777777] dark:text-[#98AEB9]'
+              section === 'writing' ? 'bg-white text-[#A55EDB] border border-[#E5E5E5] dark:bg-[#131F24] dark:border-[#37464F]' : 'text-[#777777] dark:text-[#EEF4F8]'
             }`}
           >
             <PenTool className="h-4 w-4" />
@@ -124,7 +124,7 @@ export const AgentsScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'erro
                 className={`w-full rounded-2xl border-2 p-3 text-right transition-colors cursor-pointer ${
                   agentId === ag.id
                     ? 'border-[#1CB0F6] bg-[#DDF4FF] text-[#0E587D] dark:bg-[#1C3A4A] dark:text-[#9CE0FF]'
-                    : 'border-[#E5E5E5] bg-white text-[#3C3C3C] hover:bg-[#F7F7F7] dark:border-[#37464F] dark:bg-[#1A2B32] dark:text-[#F1F7FB]'
+                    : 'border-[#E5E5E5] bg-white text-[#3C3C3C] hover:bg-[#F7F7F7] dark:border-[#37464F] dark:bg-[#1A2B32] dark:text-white dark:hover:bg-[#223841]'
                 }`}
               >
                 <p className="text-sm font-black">{ag.name}</p>
@@ -136,7 +136,7 @@ export const AgentsScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'erro
           <Card className="lg:col-span-8 flex flex-col gap-4">
             <div className="border-b-2 border-[#E5E5E5] pb-3 dark:border-[#37464F]">
               <h2 className="text-lg font-black">{currentAgent.name}</h2>
-              <p className="text-xs font-bold text-[#777777] dark:text-[#98AEB9]">{currentAgent.roleAr}</p>
+              <p className="text-xs font-bold text-[#777777] dark:text-[#EEF4F8]">{currentAgent.roleAr}</p>
             </div>
 
             <div className="flex-1 space-y-3 max-h-[380px] overflow-y-auto px-1">
@@ -146,7 +146,7 @@ export const AgentsScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'erro
                     className={`max-w-[85%] rounded-2xl border-2 p-3.5 text-sm font-bold ${
                       m.role === 'user'
                         ? 'border-[#1899D6] bg-[#DDF4FF] text-[#0E587D] dark:bg-[#163647] dark:text-[#A9E4FF]'
-                        : 'border-[#E5E5E5] bg-[#F7F7F7] text-[#3C3C3C] dark:border-[#37464F] dark:bg-[#131F24] dark:text-[#F1F7FB]'
+                        : 'border-[#E5E5E5] bg-[#F7F7F7] text-[#3C3C3C] dark:border-[#37464F] dark:bg-[#131F24] dark:text-white'
                     }`}
                   >
                     <p className="font-en leading-7">{m.text}</p>
@@ -166,7 +166,7 @@ export const AgentsScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'erro
                       </div>
                     )}
                     {m.coachingAr && (
-                      <p className="mt-2 rounded-xl bg-white/70 p-2 text-xs font-bold text-[#3C3C3C] dark:bg-[#1A2B32] dark:text-[#D5E6EF]">
+                      <p className="mt-2 rounded-xl bg-white/70 p-2 text-xs font-bold text-[#3C3C3C] dark:bg-[#1A2B32] dark:text-[#FFFFFF]">
                         ملاحظة المدرب: {m.coachingAr}
                       </p>
                     )}
@@ -183,7 +183,7 @@ export const AgentsScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'erro
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && sendAgent()}
                 placeholder="Write your reply in English..."
-                className="font-en flex-1 rounded-xl border-2 border-[#E5E5E5] bg-[#F7F7F7] px-4 py-3 text-sm font-bold text-[#3C3C3C] focus:border-[#1CB0F6] focus:outline-none dark:border-[#37464F] dark:bg-[#131F24] dark:text-[#F1F7FB]"
+                className="font-en flex-1 rounded-xl border-2 border-[#E5E5E5] bg-[#F7F7F7] px-4 py-3 text-sm font-bold text-[#3C3C3C] focus:border-[#1CB0F6] focus:outline-none dark:border-[#37464F] dark:bg-[#131F24] dark:text-white"
               />
               <Button3D variant="accent" onClick={sendAgent} disabled={agentBusy || !input.trim()}>
                 {agentBusy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
@@ -206,7 +206,7 @@ export const AgentsScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'erro
                 className={`btn-3d px-3.5 py-2 text-xs font-extrabold ${
                   wMode === m.id
                     ? 'border-[#A55EDB] bg-[#CE82FF] text-white'
-                    : 'border-2 border-[#E5E5E5] border-b-[#CFCFCF] bg-white text-[#3C3C3C] dark:border-[#37464F] dark:bg-[#1A2B32] dark:text-[#F1F7FB]'
+                    : 'border-2 border-[#E5E5E5] border-b-[#CFCFCF] bg-white text-[#3C3C3C] dark:border-[#37464F] dark:bg-[#1A2B32] dark:text-white'
                 }`}
               >
                 {m.label}
@@ -222,7 +222,7 @@ export const AgentsScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'erro
               value={wText}
               onChange={(e) => setWText(e.target.value)}
               placeholder={currentWMode.placeholder}
-              className="font-en w-full rounded-2xl border-2 border-[#E5E5E5] bg-[#F7F7F7] p-4 text-sm font-bold text-[#3C3C3C] focus:border-[#CE82FF] focus:outline-none dark:border-[#37464F] dark:bg-[#131F24] dark:text-[#F1F7FB]"
+              className="font-en w-full rounded-2xl border-2 border-[#E5E5E5] bg-[#F7F7F7] p-4 text-sm font-bold text-[#3C3C3C] focus:border-[#CE82FF] focus:outline-none dark:border-[#37464F] dark:bg-[#131F24] dark:text-white"
             />
             <Button3D variant="premium" onClick={submitWriting} disabled={wBusy || wText.trim().length < 15}>
               {wBusy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
@@ -235,8 +235,8 @@ export const AgentsScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'erro
                   <h3 className="font-black">النتيجة والتقييم</h3>
                   <span className="tabular-nums text-2xl font-black text-[#58CC02]">{wResult.score}/100</span>
                 </div>
-                <p className="text-sm font-bold text-[#777777] dark:text-[#98AEB9]">{wResult.summaryAr}</p>
-                <p className="font-en whitespace-pre-line rounded-xl bg-white p-3 text-sm font-bold text-[#3C3C3C] dark:bg-[#1A2B32] dark:text-[#F1F7FB]">
+                <p className="text-sm font-bold text-[#777777] dark:text-[#EEF4F8]">{wResult.summaryAr}</p>
+                <p className="font-en whitespace-pre-line rounded-xl bg-white p-3 text-sm font-bold text-[#3C3C3C] dark:bg-[#1A2B32] dark:text-white">
                   {wResult.improvedText}
                 </p>
                 <ul className="list-disc space-y-1 pr-5 text-xs font-bold">

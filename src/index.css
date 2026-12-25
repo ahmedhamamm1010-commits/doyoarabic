@@ -27,12 +27,32 @@
 
 .dark {
   --color-bg: #131F24;
-  --color-fg: #F1F7FB;
-  --color-muted: #98AEB9;
+  --color-fg: #FFFFFF;
+  --color-muted: #E6EFF4;
   --color-border: #37464F;
   --color-border-strong: #26343B;
   --color-surface: #1A2B32;
   --color-card: #1A2B32;
+  color-scheme: dark;
+}
+
+@layer base {
+  .dark input,
+  .dark textarea,
+  .dark select {
+    color: #FFFFFF;
+  }
+
+  .dark input::placeholder,
+  .dark textarea::placeholder {
+    color: #CBD9E2;
+    opacity: 1;
+  }
+
+  .dark option {
+    background-color: #1A2B32;
+    color: #FFFFFF;
+  }
 }
 
 html, body {
@@ -54,32 +74,34 @@ html, body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Tactile 3D Button Core */
-.btn-3d {
-  border-radius: 12px;
-  border-bottom-width: 4px;
-  border-bottom-style: solid;
-  transition: transform 100ms ease, border-bottom-width 100ms ease, background-color 120ms ease, filter 120ms ease;
-  cursor: pointer;
-  user-select: none;
-}
+@layer components {
+  /* Tactile 3D Button Core */
+  .btn-3d {
+    border-radius: 12px;
+    border-bottom-width: 4px;
+    border-bottom-style: solid;
+    transition: transform 100ms ease, border-bottom-width 100ms ease, background-color 120ms ease, filter 120ms ease;
+    cursor: pointer;
+    user-select: none;
+  }
 
-.btn-3d:active:not(:disabled) {
-  transform: translateY(4px);
-  border-bottom-width: 0px;
-}
+  .btn-3d:active:not(:disabled) {
+    transform: translateY(4px);
+    border-bottom-width: 0px;
+  }
 
-.btn-3d:disabled {
-  cursor: not-allowed;
-  opacity: 0.6;
-}
+  .btn-3d:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
 
-.card-duo {
-  background-color: var(--color-card);
-  border: 2px solid var(--color-border);
-  border-bottom-width: 4px;
-  border-radius: 16px;
-  color: var(--color-fg);
+  .card-duo {
+    background-color: var(--color-card);
+    border: 2px solid var(--color-border);
+    border-bottom-width: 4px;
+    border-radius: 16px;
+    color: var(--color-fg);
+  }
 }
 
 @keyframes duo-shake {

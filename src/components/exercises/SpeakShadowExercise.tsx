@@ -198,12 +198,12 @@ export const SpeakShadowExercise: React.FC<SpeakShadowProps> = ({
           )}
         </div>
 
-        <p className="font-en text-2xl font-black text-[#3C3C3C] sm:text-3xl dark:text-[#F1F7FB]">{targetText}</p>
+        <p className="font-en text-2xl font-black text-[#3C3C3C] sm:text-3xl dark:text-white">{targetText}</p>
         {showTranslit && transliteration && (
           <p className="text-sm font-bold text-[#1899D6] dark:text-[#58C4FF]">النطق التقريبي: {transliteration}</p>
         )}
         {whisperMode && (
-          <p className="text-xs font-bold text-[#777777] dark:text-[#98AEB9]">وضع الهمس مفعّل — تسامح أكبر مع الصوت الهادئ</p>
+          <p className="text-xs font-bold text-[#777777] dark:text-[#EEF4F8]">وضع الهمس مفعّل — تسامح أكبر مع الصوت الهادئ</p>
         )}
       </div>
 
@@ -260,7 +260,7 @@ export const SpeakShadowExercise: React.FC<SpeakShadowProps> = ({
                 onResult(e.target.value);
               }}
               placeholder="اكتب الجملة بالإنجليزية هنا..."
-              className="font-en w-full rounded-xl border-2 border-[#E5E5E5] bg-white px-3 py-2 text-base font-bold text-[#3C3C3C] focus:border-[#1CB0F6] focus:outline-none dark:border-[#37464F] dark:bg-[#131F24] dark:text-[#F1F7FB]"
+              className="font-en w-full rounded-xl border-2 border-[#E5E5E5] bg-white px-3 py-2 text-base font-bold text-[#3C3C3C] focus:border-[#1CB0F6] focus:outline-none dark:border-[#37464F] dark:bg-[#131F24] dark:text-white"
             />
           </div>
         )}
@@ -270,14 +270,14 @@ export const SpeakShadowExercise: React.FC<SpeakShadowProps> = ({
         <div className="rounded-2xl border-2 border-[#E5E5E5] bg-[#F7F7F7] p-4 space-y-3 dark:border-[#37464F] dark:bg-[#1A2B32]">
           {transcript && (
             <div className="text-sm">
-              <span className="font-bold text-[#777777] dark:text-[#98AEB9]">ما تم سماعه: </span>
-              <span className="font-en font-extrabold text-[#3C3C3C] dark:text-[#F1F7FB]">{transcript}</span>
+              <span className="font-bold text-[#777777] dark:text-[#EEF4F8]">ما تم سماعه: </span>
+              <span className="font-en font-extrabold text-[#3C3C3C] dark:text-white">{transcript}</span>
             </div>
           )}
           {evalRes && (
             <>
               <div className="flex items-center justify-between">
-                <span className="text-sm font-bold text-[#3C3C3C] dark:text-[#F1F7FB]">{evalRes.feedbackAr}</span>
+                <span className="text-sm font-bold text-[#3C3C3C] dark:text-white">{evalRes.feedbackAr}</span>
                 <span className="tabular-nums text-lg font-black text-[#1899D6] dark:text-[#58C4FF]">{evalRes.score}%</span>
               </div>
               {evalRes.phonemes && evalRes.phonemes.length > 0 && (

@@ -9,7 +9,7 @@ export const StreakFlame: React.FC<{ count: number; compact?: boolean }> = ({ co
 );
 
 export const XPBadge: React.FC<{ xp: number; compact?: boolean }> = ({ xp, compact }) => (
-  <div className="inline-flex items-center gap-1.5 font-extrabold text-[#D9A700] tabular-nums" title="نقاط الخبرة">
+  <div className="inline-flex items-center gap-1.5 font-extrabold text-[#D9A700] dark:text-[#FFD966] tabular-nums" title="نقاط الخبرة">
     <Star className={compact ? 'h-5 w-5 fill-[#FFC800] text-[#FFC800]' : 'h-6 w-6 fill-[#FFC800] text-[#FFC800]'} />
     <span className={compact ? 'text-sm' : 'text-base'}>{xp}</span>
   </div>

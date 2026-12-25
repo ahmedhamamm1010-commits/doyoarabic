@@ -227,8 +227,8 @@ export const TutorScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'error
     <div className="space-y-6 pb-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-black text-[#3C3C3C] dark:text-[#F1F7FB]">المعلم الذكي والمحادثة الحرة</h1>
-          <p className="text-sm font-bold text-[#777777] dark:text-[#98AEB9]">اختر السيناريو والشخصية وتدرّب على التحدث أو كتابة البريد المهني</p>
+          <h1 className="text-2xl font-black text-[#3C3C3C] dark:text-white">المعلم الذكي والمحادثة الحرة</h1>
+          <p className="text-sm font-bold text-[#777777] dark:text-[#EEF4F8]">اختر السيناريو والشخصية وتدرّب على التحدث أو كتابة البريد المهني</p>
         </div>
         <div className="flex gap-1.5 rounded-2xl border-2 border-[#E5E5E5] bg-[#F7F7F7] p-1 dark:border-[#37464F] dark:bg-[#1A2B32]">
           {[
@@ -245,7 +245,7 @@ export const TutorScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'error
                 className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-extrabold cursor-pointer whitespace-nowrap ${
                   tab === item.id
                     ? 'bg-white text-[#1899D6] border border-[#E5E5E5] dark:bg-[#131F24] dark:text-[#58C4FF] dark:border-[#37464F]'
-                    : 'text-[#777777] dark:text-[#98AEB9]'
+                    : 'text-[#777777] dark:text-[#EEF4F8]'
                 }`}
               >
                 <Icon className="h-4 w-4" />
@@ -259,7 +259,7 @@ export const TutorScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'error
       {/* Persona & Scenario */}
       <div className="grid gap-3 sm:grid-cols-2">
         <Card padding="sm" className="space-y-2">
-          <p className="text-xs font-extrabold text-[#777777] dark:text-[#98AEB9]">شخصية المعلم</p>
+          <p className="text-xs font-extrabold text-[#777777] dark:text-[#EEF4F8]">شخصية المعلم</p>
           <div className="flex flex-wrap gap-2">
             {PERSONAS.map((p) => (
               <button
@@ -269,7 +269,7 @@ export const TutorScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'error
                 className={`btn-3d px-3 py-1.5 text-xs font-extrabold ${
                   settings.tutorPersona === p.id
                     ? 'border-[#1899D6] bg-[#1CB0F6] text-white'
-                    : 'border-2 border-[#E5E5E5] border-b-[#CFCFCF] bg-white text-[#3C3C3C] dark:border-[#37464F] dark:border-b-[#24323A] dark:bg-[#131F24] dark:text-[#F1F7FB]'
+                    : 'border-2 border-[#E5E5E5] border-b-[#CFCFCF] bg-white text-[#3C3C3C] dark:border-[#37464F] dark:border-b-[#24323A] dark:bg-[#131F24] dark:text-white'
                 }`}
               >
                 {p.label}
@@ -278,7 +278,7 @@ export const TutorScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'error
           </div>
         </Card>
         <Card padding="sm" className="space-y-2">
-          <p className="text-xs font-extrabold text-[#777777] dark:text-[#98AEB9]">سيناريو التدريب</p>
+          <p className="text-xs font-extrabold text-[#777777] dark:text-[#EEF4F8]">سيناريو التدريب</p>
           <div className="flex flex-wrap gap-2">
             {SCENARIOS.map((sc) => (
               <button
@@ -288,7 +288,7 @@ export const TutorScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'error
                 className={`btn-3d px-3 py-1.5 text-xs font-extrabold ${
                   scenario === sc.id
                     ? 'border-[#58A700] bg-[#58CC02] text-white'
-                    : 'border-2 border-[#E5E5E5] border-b-[#CFCFCF] bg-white text-[#3C3C3C] dark:border-[#37464F] dark:border-b-[#24323A] dark:bg-[#131F24] dark:text-[#F1F7FB]'
+                    : 'border-2 border-[#E5E5E5] border-b-[#CFCFCF] bg-white text-[#3C3C3C] dark:border-[#37464F] dark:border-b-[#24323A] dark:bg-[#131F24] dark:text-white'
                 }`}
               >
                 {sc.label}
@@ -314,7 +314,7 @@ export const TutorScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'error
             ))}
           </div>
 
-          <p className="max-w-md text-sm font-bold text-[#777777] dark:text-[#98AEB9]">
+          <p className="max-w-md text-sm font-bold text-[#777777] dark:text-[#EEF4F8]">
             {liveState === 'connected'
               ? 'أنت الآن في مكالمة مباشرة! تحدث بالإنجليزية، ويمكنك مقاطعة المعلم في أي لحظة.'
               : liveState === 'connecting'
@@ -348,9 +348,9 @@ export const TutorScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'error
 
           {transcript.length > 0 && (
             <div className="w-full max-w-xl space-y-2 rounded-2xl border-2 border-[#E5E5E5] bg-[#F7F7F7] p-4 text-right dark:border-[#37464F] dark:bg-[#131F24]">
-              <p className="text-xs font-black text-[#777777] dark:text-[#98AEB9]">النص المباشر</p>
+              <p className="text-xs font-black text-[#777777] dark:text-[#EEF4F8]">النص المباشر</p>
               {transcript.map((item, idx) => (
-                <div key={idx} className={`text-sm font-bold ${item.role === 'user' ? 'text-[#1899D6] dark:text-[#58C4FF]' : 'text-[#3C3C3C] dark:text-[#F1F7FB]'}`}>
+                <div key={idx} className={`text-sm font-bold ${item.role === 'user' ? 'text-[#1899D6] dark:text-[#58C4FF]' : 'text-[#3C3C3C] dark:text-white'}`}>
                   <span>{item.role === 'user' ? 'أنت: ' : 'المعلم: '}</span>
                   <span>{item.text}</span>
                 </div>
@@ -372,7 +372,7 @@ export const TutorScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'error
                   className={`max-w-[82%] rounded-2xl border-2 px-4 py-3 text-sm font-bold leading-7 ${
                     m.role === 'user'
                       ? 'border-[#1899D6] bg-[#DDF4FF] text-[#0E587D] dark:bg-[#12384D] dark:text-[#9BE2FF]'
-                      : 'border-[#E5E5E5] bg-[#F7F7F7] text-[#3C3C3C] dark:border-[#37464F] dark:bg-[#131F24] dark:text-[#F1F7FB]'
+                      : 'border-[#E5E5E5] bg-[#F7F7F7] text-[#3C3C3C] dark:border-[#37464F] dark:bg-[#131F24] dark:text-white'
                   }`}
                 >
                   <p className="whitespace-pre-line">{m.text}</p>
@@ -398,7 +398,7 @@ export const TutorScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'error
               onChange={(e) => setChatInput(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && sendChat()}
               placeholder="اكتب ردك بالإنجليزية أو بالعربية..."
-              className="flex-1 rounded-xl border-2 border-[#E5E5E5] bg-[#F7F7F7] px-4 py-3 text-sm font-bold text-[#3C3C3C] focus:border-[#1CB0F6] focus:bg-white focus:outline-none dark:border-[#37464F] dark:bg-[#131F24] dark:text-[#F1F7FB] dark:placeholder:text-[#667D89] dark:focus:bg-[#1A2B32]"
+              className="flex-1 rounded-xl border-2 border-[#E5E5E5] bg-[#F7F7F7] px-4 py-3 text-sm font-bold text-[#3C3C3C] focus:border-[#1CB0F6] focus:bg-white focus:outline-none dark:border-[#37464F] dark:bg-[#131F24] dark:text-white dark:placeholder:text-[#CBD9E2] dark:focus:bg-[#1A2B32]"
             />
             <Button3D variant="accent" onClick={sendChat} disabled={chatBusy || !chatInput.trim()}>
               {chatBusy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
@@ -423,7 +423,7 @@ export const TutorScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'error
                 className={`btn-3d px-4 py-2 text-xs font-extrabold ${
                   careerMode === m.id
                     ? 'border-[#A55EDB] bg-[#CE82FF] text-white'
-                    : 'border-2 border-[#E5E5E5] border-b-[#CFCFCF] bg-white text-[#3C3C3C] dark:border-[#37464F] dark:border-b-[#24323A] dark:bg-[#131F24] dark:text-[#F1F7FB]'
+                    : 'border-2 border-[#E5E5E5] border-b-[#CFCFCF] bg-white text-[#3C3C3C] dark:border-[#37464F] dark:border-b-[#24323A] dark:bg-[#131F24] dark:text-white'
                 }`}
               >
                 {m.label}
@@ -437,7 +437,7 @@ export const TutorScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'error
             value={careerText}
             onChange={(e) => setCareerText(e.target.value)}
             placeholder="Write your email, CV summary, or LinkedIn bio in English..."
-            className="font-en w-full rounded-2xl border-2 border-[#E5E5E5] bg-[#F7F7F7] p-4 text-sm font-bold text-[#3C3C3C] focus:border-[#CE82FF] focus:bg-white focus:outline-none dark:border-[#37464F] dark:bg-[#131F24] dark:text-[#F1F7FB] dark:placeholder:text-[#667D89] dark:focus:bg-[#1A2B32]"
+            className="font-en w-full rounded-2xl border-2 border-[#E5E5E5] bg-[#F7F7F7] p-4 text-sm font-bold text-[#3C3C3C] focus:border-[#CE82FF] focus:bg-white focus:outline-none dark:border-[#37464F] dark:bg-[#131F24] dark:text-white dark:placeholder:text-[#CBD9E2] dark:focus:bg-[#1A2B32]"
           />
 
           <Button3D variant="premium" onClick={submitCareer} disabled={careerBusy || careerText.trim().length < 15}>
@@ -448,13 +448,13 @@ export const TutorScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'error
           {careerRes && (
             <div className="space-y-3 rounded-2xl border-2 border-[#E5E5E5] bg-[#F7F7F7] p-4 dark:border-[#37464F] dark:bg-[#131F24]">
               <div className="flex items-center justify-between">
-                <h3 className="font-black text-[#3C3C3C] dark:text-[#F1F7FB]">النسخة الاحترافية المقترحة</h3>
+                <h3 className="font-black text-[#3C3C3C] dark:text-white">النسخة الاحترافية المقترحة</h3>
                 <span className="tabular-nums text-lg font-black text-[#58A700] dark:text-[#7CE02B]">{careerRes.score}/100</span>
               </div>
-              <p className="font-en whitespace-pre-line rounded-xl bg-white p-3 text-sm font-bold text-[#3C3C3C] dark:bg-[#1A2B32] dark:text-[#F1F7FB]">
+              <p className="font-en whitespace-pre-line rounded-xl bg-white p-3 text-sm font-bold text-[#3C3C3C] dark:bg-[#1A2B32] dark:text-white">
                 {careerRes.improvedText}
               </p>
-              <ul className="list-disc space-y-1 pr-5 text-xs font-bold text-[#555555] dark:text-[#BFD1DA]">
+              <ul className="list-disc space-y-1 pr-5 text-xs font-bold text-[#555555] dark:text-[#EEF4F8]">
                 {careerRes.tipsAr.map((t, i) => (
                   <li key={i}>{t}</li>
                 ))}

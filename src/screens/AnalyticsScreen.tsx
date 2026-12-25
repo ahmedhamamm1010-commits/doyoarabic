@@ -15,6 +15,7 @@ import { Button3D } from '@/src/components/ui/Button3D';
 import { Card, ProgressBar } from '@/src/components/ui/Card';
 import { BADGES, GRAMMAR_CARDS, UNITS } from '@/src/lib/content/seedUnits';
 import { useUserStore } from '@/src/stores/userStore';
+import { useLabStore } from '@/src/stores/labStore';
 import type { CertificateRecord } from '@/src/types';
 
 export const AnalyticsScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'error' | 'info') => void }> = ({
@@ -40,6 +41,8 @@ export const AnalyticsScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'e
     wordsReadTotal,
   } = useUserStore();
 
+  const theme = useLabStore((s) => s.theme);
+  const isDark = theme === 'dark';
   const [victoryText, setVictoryText] = useState('');
   const [latestCert, setLatestCert] = useState<CertificateRecord | null>(certificates[0] ?? null);
 
@@ -112,8 +115,8 @@ export const AnalyticsScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'e
     <div className="space-y-6 pb-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-black text-[#3C3C3C] dark:text-[#F1F7FB]">التحليلات، الإنجازات، والشهادات</h1>
-          <p className="text-sm font-bold text-[#777777] dark:text-[#98AEB9]">رؤى حقيقية من تقدمك المحلي وتوقعات الطلاقة</p>
+          <h1 className="text-2xl font-black text-[#3C3C3C] dark:text-white">التحليلات، الإنجازات، والشهادات</h1>
+          <p className="text-sm font-bold text-[#777777] dark:text-[#EEF4F8]">رؤى حقيقية من تقدمك المحلي وتوقعات الطلاقة</p>
         </div>
         <Button3D variant="accent" size="sm" onClick={exportPdfReport}>
           <Download className="h-4 w-4" />
@@ -124,19 +127,19 @@ export const AnalyticsScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'e
       {/* KPI Cards */}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Card padding="sm">
-          <p className="text-xs font-bold text-[#777777] dark:text-[#98AEB9]">الدقة الكلية</p>
+          <p className="text-xs font-bold text-[#777777] dark:text-[#EEF4F8]">الدقة الكلية</p>
           <p className="tabular-nums mt-1 text-2xl font-black text-[#58A700] dark:text-[#7CE02B]">{accuracy}%</p>
         </Card>
         <Card padding="sm">
-          <p className="text-xs font-bold text-[#777777] dark:text-[#98AEB9]">التمارين المحلولة</p>
+          <p className="text-xs font-bold text-[#777777] dark:text-[#EEF4F8]">التمارين المحلولة</p>
           <p className="tabular-nums mt-1 text-2xl font-black text-[#1899D6] dark:text-[#58C4FF]">{exerciseHistory.length}</p>
         </Card>
         <Card padding="sm">
-          <p className="text-xs font-bold text-[#777777] dark:text-[#98AEB9]">وقت الذروة (Circadian)</p>
+          <p className="text-xs font-bold text-[#777777] dark:text-[#EEF4F8]">وقت الذروة (Circadian)</p>
           <p className="tabular-nums mt-1 text-2xl font-black text-[#FF9600]">{peakHour}:00</p>
         </Card>
         <Card padding="sm">
-          <p className="text-xs font-bold text-[#777777] dark:text-[#98AEB9]">توقع الوصول للمستوى التالي</p>
+          <p className="text-xs font-bold text-[#777777] dark:text-[#EEF4F8]">توقع الوصول للمستوى التالي</p>
           <p className="tabular-nums mt-1 text-2xl font-black text-[#A55EDB] dark:text-[#D19BFF]">{monthsToNext} أشهر</p>
         </Card>
       </div>
@@ -155,21 +158,31 @@ export const AnalyticsScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'e
       <Card className="space-y-4">
         <div className="flex items-center gap-2">
           <TrendingUp className="h-5 w-5 text-[#1CB0F6]" />
-          <h2 className="text-lg font-black text-[#3C3C3C] dark:text-[#F1F7FB]">نشاطك خلال اليوم</h2>
+          <h2 className="text-lg font-black text-[#3C3C3C] dark:text-white">نشاطك خلال اليوم</h2>
         </div>
         <div className="h-60 w-full" dir="ltr">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={chartData}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#E5E5E5" />
-              <XAxis dataKey="slot" tick={{ fontSize: 12, fontWeight: 700, fill: '#777777' }} />
-              <YAxis allowDecimals={false} tick={{ fontSize: 12, fontWeight: 700, fill: '#777777' }} />
-              <Tooltip />
+              <CartesianGrid strokeDasharray="3 3" stroke={isDark ? '#37464F' : '#E5E5E5'} />
+              <XAxis dataKey="slot" tick={{ fontSize: 12, fontWeight: 700, fill: isDark ? '#FFFFFF' : '#555555' }} stroke={isDark ? '#37464F' : '#CFCFCF'} />
+              <YAxis allowDecimals={false} tick={{ fontSize: 12, fontWeight: 700, fill: isDark ? '#FFFFFF' : '#555555' }} stroke={isDark ? '#37464F' : '#CFCFCF'} />
+              <Tooltip
+                contentStyle={{
+                  backgroundColor: isDark ? '#1A2B32' : '#FFFFFF',
+                  border: `2px solid ${isDark ? '#37464F' : '#E5E5E5'}`,
+                  borderRadius: '12px',
+                  color: isDark ? '#FFFFFF' : '#3C3C3C',
+                  fontWeight: 700,
+                }}
+                labelStyle={{ color: isDark ? '#FFFFFF' : '#3C3C3C', fontWeight: 800 }}
+                itemStyle={{ color: isDark ? '#9CFF57' : '#58A700', fontWeight: 700 }}
+              />
               <Bar dataKey="exercises" fill="#58CC02" radius={[8, 8, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
         <div className="space-y-1.5">
-          <div className="flex justify-between text-xs font-bold text-[#777777] dark:text-[#98AEB9]">
+          <div className="flex justify-between text-xs font-bold text-[#777777] dark:text-[#EEF4F8]">
             <span>التقدم في المنهج الشامل</span>
             <span className="tabular-nums">{completedLessons.length} / {UNITS.length} وحدة</span>
           </div>
@@ -180,7 +193,7 @@ export const AnalyticsScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'e
       {/* Wellness: Mood & Victory Journal */}
       <div className="grid gap-4 lg:grid-cols-2">
         <Card className="space-y-3">
-          <h2 className="text-lg font-black text-[#3C3C3C] dark:text-[#F1F7FB]">كيف تشعر اليوم؟</h2>
+          <h2 className="text-lg font-black text-[#3C3C3C] dark:text-white">كيف تشعر اليوم؟</h2>
           <div className="flex flex-wrap gap-2">
             {[
               { id: 'energetic', label: 'نشيط 💪' },
@@ -202,19 +215,19 @@ export const AnalyticsScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'e
             ))}
           </div>
           {moodHistory.length > 0 && (
-            <p className="text-xs font-bold text-[#777777] dark:text-[#98AEB9]">آخر تسجيلاتك: {moodHistory.length} يوم</p>
+            <p className="text-xs font-bold text-[#777777] dark:text-[#EEF4F8]">آخر تسجيلاتك: {moodHistory.length} يوم</p>
           )}
         </Card>
 
         <Card className="space-y-3">
-          <h2 className="text-lg font-black text-[#3C3C3C] dark:text-[#F1F7FB]">مذكرة الانتصارات اليومية</h2>
+          <h2 className="text-lg font-black text-[#3C3C3C] dark:text-white">مذكرة الانتصارات اليومية</h2>
           <div className="flex gap-2">
             <input
               type="text"
               value={victoryText}
               onChange={(e) => setVictoryText(e.target.value)}
               placeholder="اكتب إنجازًا صغيرًا حققته اليوم..."
-              className="flex-1 rounded-xl border-2 border-[#E5E5E5] bg-[#F7F7F7] px-3 py-2 text-sm font-bold text-[#3C3C3C] dark:border-[#37464F] dark:bg-[#131F24] dark:text-[#F1F7FB] dark:placeholder:text-[#667D89]"
+              className="flex-1 rounded-xl border-2 border-[#E5E5E5] bg-[#F7F7F7] px-3 py-2 text-sm font-bold text-[#3C3C3C] dark:border-[#37464F] dark:bg-[#131F24] dark:text-white dark:placeholder:text-[#CBD9E2]"
             />
             <Button3D
               size="sm"
@@ -228,7 +241,7 @@ export const AnalyticsScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'e
               إضافة
             </Button3D>
           </div>
-          <ul className="space-y-1.5 text-xs font-bold text-[#555555] dark:text-[#BFD1DA]">
+          <ul className="space-y-1.5 text-xs font-bold text-[#555555] dark:text-[#EEF4F8]">
             {victoryJournal.slice(0, 3).map((v) => (
               <li key={v.id} className="rounded-xl bg-[#F7F7F7] px-3 py-2 dark:bg-[#131F24]">
                 {v.date} · {v.text}
@@ -241,7 +254,7 @@ export const AnalyticsScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'e
       {/* Badges & Collectible Grammar Cards */}
       <div className="grid gap-4 lg:grid-cols-2">
         <Card className="space-y-3">
-          <h2 className="text-lg font-black text-[#3C3C3C] dark:text-[#F1F7FB]">الشارات ({badgesUnlocked.length}/{BADGES.length})</h2>
+          <h2 className="text-lg font-black text-[#3C3C3C] dark:text-white">الشارات ({badgesUnlocked.length}/{BADGES.length})</h2>
           <div className="grid grid-cols-2 gap-2.5">
             {BADGES.map((b) => {
               const unlocked = badgesUnlocked.includes(b.id);
@@ -255,8 +268,8 @@ export const AnalyticsScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'e
                   }`}
                 >
                   <p className="text-xl">{b.icon}</p>
-                  <p className="mt-1 text-sm font-black text-[#3C3C3C] dark:text-[#F1F7FB]">{b.titleAr}</p>
-                  <p className="text-[11px] font-bold text-[#777777] dark:text-[#98AEB9]">{b.descriptionAr}</p>
+                  <p className="mt-1 text-sm font-black text-[#3C3C3C] dark:text-white">{b.titleAr}</p>
+                  <p className="text-[11px] font-bold text-[#777777] dark:text-[#EEF4F8]">{b.descriptionAr}</p>
                 </div>
               );
             })}
@@ -266,7 +279,7 @@ export const AnalyticsScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'e
         <Card className="space-y-3">
           <div className="flex items-center gap-2">
             <Sparkles className="h-5 w-5 text-[#CE82FF]" />
-            <h2 className="text-lg font-black text-[#3C3C3C] dark:text-[#F1F7FB]">البطاقات النحوية القابلة للتجميع</h2>
+            <h2 className="text-lg font-black text-[#3C3C3C] dark:text-white">البطاقات النحوية القابلة للتجميع</h2>
           </div>
           <div className="grid gap-2.5 sm:grid-cols-2">
             {GRAMMAR_CARDS.map((c) => {
@@ -281,8 +294,8 @@ export const AnalyticsScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'e
                   }`}
                 >
                   <p className="text-xs font-extrabold text-[#A55EDB] dark:text-[#D19BFF]">{c.rarity.toUpperCase()}</p>
-                  <p className="text-sm font-black text-[#3C3C3C] dark:text-[#F1F7FB]">{c.titleAr}</p>
-                  <p className="font-en mt-1 text-[11px] font-bold text-[#555555] dark:text-[#BFD1DA]">{c.ruleEn}</p>
+                  <p className="text-sm font-black text-[#3C3C3C] dark:text-white">{c.titleAr}</p>
+                  <p className="font-en mt-1 text-[11px] font-bold text-[#555555] dark:text-[#EEF4F8]">{c.ruleEn}</p>
                 </div>
               );
             })}
@@ -295,10 +308,10 @@ export const AnalyticsScreen: React.FC<{ onToast: (m: string, k?: 'success' | 'e
         <div className="space-y-2 text-right">
           <div className="flex items-center gap-2">
             <Award className="h-6 w-6 text-[#FFC800]" />
-            <h2 className="text-lg font-black text-[#3C3C3C] dark:text-[#F1F7FB]">شهادة الإتمام القابلة للتحقق (PDF + QR)</h2>
+            <h2 className="text-lg font-black text-[#3C3C3C] dark:text-white">شهادة الإتمام القابلة للتحقق (PDF + QR)</h2>
           </div>
-          <p className="text-sm font-bold text-[#777777] dark:text-[#98AEB9]">
-            أصدر شهادة موثّقة بكود QR باسم <strong className="dark:text-[#F1F7FB]">{settings.learnerName}</strong> للمستوى {cefrLevel}.
+          <p className="text-sm font-bold text-[#777777] dark:text-[#EEF4F8]">
+            أصدر شهادة موثّقة بكود QR باسم <strong className="dark:text-white">{settings.learnerName}</strong> للمستوى {cefrLevel}.
           </p>
           <Button3D variant="gold" onClick={handleIssueCert}>
             إصدار وتحميل الشهادة PDF

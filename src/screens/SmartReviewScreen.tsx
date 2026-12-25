@@ -79,11 +79,11 @@ export const SmartReviewScreen: React.FC<{ onToast: (m: string, k?: 'success' | 
 
       {/* SRS Flashcards */}
       <section className="space-y-3">
-        <h2 className="text-lg font-black text-[#3C3C3C] dark:text-[#F1F7FB]">
+        <h2 className="text-lg font-black text-[#3C3C3C] dark:text-white">
           بطاقات التكرار المتباعد المستحقة ({dueCards.length})
         </h2>
         {dueCards.length === 0 ? (
-          <Card className="text-center text-sm font-bold text-[#777777] dark:text-[#98AEB9]">
+          <Card className="text-center text-sm font-bold text-[#777777] dark:text-[#EEF4F8]">
             كل بطاقاتك مراجعة! أكمل درسًا جديدًا لإضافة بطاقات ذكية.
           </Card>
         ) : (
@@ -98,18 +98,18 @@ export const SmartReviewScreen: React.FC<{ onToast: (m: string, k?: 'success' | 
                   onClick={() => setFlippedId(flipped ? null : card.id)}
                   className="card-duo flex min-h-[140px] flex-col justify-between p-4 text-right transition-transform hover:-translate-y-0.5 cursor-pointer"
                 >
-                  <div className="flex w-full items-center justify-between text-xs font-bold text-[#777777] dark:text-[#98AEB9]">
+                  <div className="flex w-full items-center justify-between text-xs font-bold text-[#777777] dark:text-[#EEF4F8]">
                     <span>ذاكرة: {retention}%</span>
                     <RotateCcw className="h-4 w-4 text-[#1CB0F6]" />
                   </div>
                   {flipped ? (
                     <div className="my-2">
                       <p className="text-lg font-black text-[#58A700] dark:text-[#7CE02B]">{card.backAr}</p>
-                      {card.transliteration && <p className="text-xs font-bold text-[#777777] dark:text-[#98AEB9]">{card.transliteration}</p>}
+                      {card.transliteration && <p className="text-xs font-bold text-[#777777] dark:text-[#EEF4F8]">{card.transliteration}</p>}
                     </div>
                   ) : (
                     <div className="my-2 flex items-center justify-between gap-2">
-                      <p className="font-en text-xl font-black text-[#3C3C3C] dark:text-[#F1F7FB]">{card.frontEn}</p>
+                      <p className="font-en text-xl font-black text-[#3C3C3C] dark:text-white">{card.frontEn}</p>
                       <span
                         onClick={(e) => {
                           e.stopPropagation();
@@ -121,7 +121,7 @@ export const SmartReviewScreen: React.FC<{ onToast: (m: string, k?: 'success' | 
                       </span>
                     </div>
                   )}
-                  <p className="text-[11px] font-bold text-[#AFAFAF] dark:text-[#667D89]">اضغط لقلب البطاقة</p>
+                  <p className="text-[11px] font-bold text-[#AFAFAF] dark:text-[#DCE8EF]">اضغط لقلب البطاقة</p>
                 </button>
               );
             })}
@@ -133,14 +133,14 @@ export const SmartReviewScreen: React.FC<{ onToast: (m: string, k?: 'success' | 
       <Card className="space-y-3">
         <div className="flex items-center gap-2">
           <FileText className="h-5 w-5 text-[#1CB0F6]" />
-          <h2 className="text-lg font-black text-[#3C3C3C] dark:text-[#F1F7FB]">حوّل نصك أو مقالك إلى تمارين تلقائية</h2>
+          <h2 className="text-lg font-black text-[#3C3C3C] dark:text-white">حوّل نصك أو مقالك إلى تمارين تلقائية</h2>
         </div>
         <textarea
           rows={4}
           value={customText}
           onChange={(e) => setCustomText(e.target.value)}
           placeholder="ألصق فقرة إنجليزية من كتاب أو مقال أو فيديو YouTube..."
-          className="w-full rounded-2xl border-2 border-[#E5E5E5] bg-[#F7F7F7] p-3 text-sm font-bold text-[#3C3C3C] focus:border-[#1CB0F6] focus:bg-white focus:outline-none dark:border-[#37464F] dark:bg-[#131F24] dark:text-[#F1F7FB] dark:placeholder:text-[#667D89] dark:focus:bg-[#1A2B32]"
+          className="w-full rounded-2xl border-2 border-[#E5E5E5] bg-[#F7F7F7] p-3 text-sm font-bold text-[#3C3C3C] focus:border-[#1CB0F6] focus:bg-white focus:outline-none dark:border-[#37464F] dark:bg-[#131F24] dark:text-white dark:placeholder:text-[#CBD9E2] dark:focus:bg-[#1A2B32]"
         />
         <Button3D
           variant="accent"
@@ -156,10 +156,10 @@ export const SmartReviewScreen: React.FC<{ onToast: (m: string, k?: 'success' | 
       <section className="space-y-3">
         <div className="flex items-center gap-2">
           <BookOpen className="h-5 w-5 text-[#FF4B4B]" />
-          <h2 className="text-lg font-black text-[#3C3C3C] dark:text-[#F1F7FB]">سجل الأخطاء الأخيرة ({mistakes.length})</h2>
+          <h2 className="text-lg font-black text-[#3C3C3C] dark:text-white">سجل الأخطاء الأخيرة ({mistakes.length})</h2>
         </div>
         {groupedMistakes.length === 0 ? (
-          <Card className="text-center text-sm font-bold text-[#777777] dark:text-[#98AEB9]">
+          <Card className="text-center text-sm font-bold text-[#777777] dark:text-[#EEF4F8]">
             لا توجد أخطاء مسجلة بعد. ممتاز!
           </Card>
         ) : (
@@ -170,7 +170,7 @@ export const SmartReviewScreen: React.FC<{ onToast: (m: string, k?: 'success' | 
                 <ul className="space-y-2 text-xs font-bold">
                   {items.slice(0, 4).map((m, i) => (
                     <li key={`${m.exerciseId}-${i}`} className="rounded-xl bg-[#F7F7F7] p-2.5 dark:bg-[#131F24]">
-                      <p className="text-[#3C3C3C] dark:text-[#F1F7FB]">{m.promptAr}</p>
+                      <p className="text-[#3C3C3C] dark:text-white">{m.promptAr}</p>
                       <p className="font-en mt-1 text-[#58A700] dark:text-[#7CE02B]">✓ {m.correctAnswer}</p>
                     </li>
                   ))}
